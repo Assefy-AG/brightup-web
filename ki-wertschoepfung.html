@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KI-Wertschöpfung für Banken und Versicherer | Brightup</title>
+<meta name="description" content="KI-Wertschöpfung für Banken und Versicherer: Im kostenlosen KI-Reifegrad-Check erhalten Sie in 30 Minuten eine erste Einschätzung und konkrete nächste Schritte.">
+<link rel="canonical" href="https://brightup.ai/ki-wertschoepfung.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brightup.ai/ki-wertschoepfung.html">
+<meta property="og:title" content="KI-Wertschöpfung für Banken und Versicherer | Brightup">
+<meta property="og:description" content="KI-Wertschöpfung für Banken und Versicherer: Im kostenlosen KI-Reifegrad-Check erhalten Sie in 30 Minuten eine erste Einschätzung und konkrete nächste Schritte.">
+<meta property="og:image" content="https://brightup.ai/assets/img/hero-poster.jpg">
+<meta property="og:locale" content="de_CH">
+<meta name="theme-color" content="#061424">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png">
+<!-- Gestaltung: Schriften, Farben, Abstände und die Bausteine der Startseite kommen aus site.css.
+     Buchung: alle sechs Buttons zum Check zeigen auf https://cal.com/daniel-kramer-brightup/ki-reifegrad-check
+-->
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+/* Eigene Regeln nur für Bausteine, die es auf der Startseite nicht gibt (Präfix kw-).
+   Farben über die Variablen der Startseite; die Werte nach dem Komma greifen nur, falls eine Variable fehlt. */
+.kw-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.kw-nb { white-space: nowrap; }
+.kw-lead { color: var(--ink-muted, #3D4A5C); max-width: 62ch; }
+.kw-label { margin: 0 0 4px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-muted, #3D4A5C); }
+.kw-note { margin: 12px 0 0; font-size: 0.875rem; color: var(--ink-muted, #3D4A5C); }
+.kw-checks { margin: 0; padding: 0; list-style: none; }
+.kw-checks li { position: relative; padding: 9px 0 9px 30px; border-top: 1px solid var(--line-soft, #E3E7EC); }
+.kw-checks li:first-child { border-top: 0; padding-top: 2px; }
+.kw-checks li::before {
+  content: ""; position: absolute; left: 0; top: 12px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent, #2C6998) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.6 8.4l2.9 2.9 5.9-6.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.kw-checks li:first-child::before { top: 5px; }
+
+/* Aktuelle Seite in der Navigation */
+.nav a[aria-current="page"] { color: var(--white); }
+
+/* Einstieg: Standbild statt Video, Karte zum kostenlosen Check */
+.hero.kw-hero {
+  background-color: var(--navy, #061424);
+  background-image: linear-gradient(90deg, rgba(6, 20, 36, 0.94) 0%, rgba(6, 20, 36, 0.86) 55%, rgba(6, 20, 36, 0.7) 100%), url("assets/img/hero-poster.jpg");
+  background-size: cover; background-position: center;
+}
+.kw-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(32px, 5vw, 72px); align-items: center; width: 100%; }
+.kw-hero__note { margin: 14px 0 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.72); }
+.kw-card { position: relative; background: #fff; color: var(--ink, #0A1325); border-radius: 4px; padding: 30px 28px 24px; border: 1px solid var(--line, #D5DBE3); }
+.kw-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 4px 4px 0 0; background: linear-gradient(90deg, #3BE9F1, #4AC6F9); }
+.kw-card__title { margin: 0 0 2px; font-size: 1.25rem; font-weight: 600; }
+.kw-card__sub { margin: 0 0 14px; font-size: 0.875rem; color: var(--ink-muted, #3D4A5C); }
+.kw-card__foot { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line, #D5DBE3); font-weight: 600; }
+/* Die drei Häkchen setzen sich beim Laden nacheinander */
+.kw-js .kw-card .kw-checks li::before { opacity: 0; transform: scale(0.4); transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+.kw-js .kw-card.is-ready .kw-checks li::before { opacity: 1; transform: none; }
+.kw-js .kw-card.is-ready .kw-checks li:nth-child(2)::before { transition-delay: 0.25s; }
+.kw-js .kw-card.is-ready .kw-checks li:nth-child(3)::before { transition-delay: 0.5s; }
+
+/* Laufband: hell, hält nur an, solange der Mauszeiger darüber steht */
+.kw-band { background: #fff; border-bottom: 1px solid var(--line, #D5DBE3); overflow: hidden; }
+.kw-band__track { display: flex; width: max-content; animation: kw-band 42s linear infinite; }
+.kw-band:hover .kw-band__track { animation-play-state: paused; }
+.kw-band__group { display: flex; align-items: center; margin: 0; padding: 18px 0; list-style: none; }
+.kw-band__group li { display: flex; align-items: center; white-space: nowrap; color: var(--ink-muted, #3D4A5C); font-weight: 500; }
+.kw-band__group li::after { content: ""; width: 7px; height: 7px; margin-inline: 30px; border-radius: 50%; background: var(--accent-bright, #2C8ECF); }
+@keyframes kw-band { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Schmerzpunkte: vier Kacheln im Raster 2 × 2 */
+.kw-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+.tile.kw-tile { position: relative; display: flex; flex-direction: column; gap: 12px; }
+.kw-tile h3 { margin: 0; }
+.kw-tile p { margin: 0; color: var(--ink-muted, #3D4A5C); }
+.kw-tile .link { margin-top: auto; padding-top: 6px; align-self: flex-start; }
+.kw-tile .link::after { content: ""; position: absolute; inset: 0; } /* ganze Kachel anklickbar */
+.kw-tile:hover { border-color: var(--accent, #2C6998); }
+.kw-picto { width: 84px; height: 51px; color: var(--accent-bright, #2C8ECF); }
+.kw-picto .p-line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kw-picto .p-dash { stroke-dasharray: 2.5 4.5; }
+.kw-picto .p-dot { fill: #fff; stroke: currentColor; stroke-width: 2; }
+.kw-picto .p-acc { fill: var(--accent, #2C6998); }
+.kw-picto .p-acc-line { fill: none; stroke: var(--accent, #2C6998); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* KI-Reifegrad-Check: links Einführung, rechts drei Schritte */
+.kw-check { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.kw-check__intro > p { color: var(--ink-muted, #3D4A5C); }
+.kw-check__intro > .stack + p { margin-top: 20px; }
+.kw-fit { margin: 24px 0; padding: 16px 18px; border-left: 3px solid var(--accent, #2C6998); background: #fff; }
+.kw-fit p { margin: 0; }
+.kw-person { margin: 0 0 24px; color: var(--ink-muted, #3D4A5C); }
+.kw-steps { margin: 0; padding: 0; list-style: none; }
+.kw-step { position: relative; display: grid; grid-template-columns: 48px 1fr; column-gap: 20px; padding-bottom: 28px; }
+.kw-step:last-child { padding-bottom: 0; }
+.kw-step:not(:last-child)::after { content: ""; position: absolute; left: 23px; top: 52px; bottom: 6px; border-left: 2px solid var(--line, #D5DBE3); }
+.kw-step__num {
+  grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--accent, #2C6998); color: var(--accent, #2C6998); font-weight: 600; font-size: 0.9375rem;
+}
+.kw-step h3 { margin: 10px 0 6px; }
+.kw-step p { margin: 0; color: var(--ink-muted, #3D4A5C); }
+
+/* ---------- Baustein .phasen: Prozess in drei Phasen, als Karussell mit Reitern ----------
+   Wiederverwendbar (Startseite, KI-Governance): neutrale Klassen, Inhalte je Phase in .phasen__phase,
+   Skript ohne Bezug auf diese Seite. Ohne JavaScript stehen alle Phasen untereinander.
+   Hell als Grundform; .phasen--dunkel für dunkle Abschnitte. Farben nur aus den Variablen der Startseite.
+   Später mit dem Skript nach assets/css/site.css und assets/js/site.js verschieben. */
+.phasen {
+  --ph-linie: var(--line, #D5DBE3);
+  --ph-ziffer-rand: var(--accent, #2C6998);
+  --ph-ziffer-grund: #fff;
+  --ph-ziffer-text: var(--accent, #2C6998);
+  --ph-name: var(--ink-muted, #3D4A5C);
+  --ph-name-aktiv: var(--ink, #0A1325);
+  --ph-dauer: var(--ink-muted, #3D4A5C);
+  --ph-davor: var(--accent, #2C6998);
+  --ph-fokus: var(--accent-bright, #2C8ECF);
+  --ph-licht: var(--accent-bright, #2C8ECF);
+  --ph-weg: cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative; isolation: isolate; margin-top: 56px;
+}
+.phasen--dunkel {
+  --ph-linie: rgba(255, 255, 255, 0.16);
+  --ph-ziffer-rand: rgba(255, 255, 255, 0.32);
+  --ph-ziffer-grund: var(--navy, #061424);
+  --ph-ziffer-text: rgba(255, 255, 255, 0.78);
+  --ph-name: rgba(255, 255, 255, 0.72);
+  --ph-name-aktiv: #fff;
+  --ph-dauer: rgba(255, 255, 255, 0.5);
+  --ph-davor: var(--accent-bright, #2C8ECF);
+  --ph-fokus: var(--white, #FFFFFF);
+}
+
+/* Leiste: drei Punkte auf einer Linie. Das Licht läuft bis zur offenen Phase. */
+.phasen__leiste { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 40px; padding: 0; list-style: none; }
+.phasen__leiste::before, .phasen__leiste::after { content: ""; position: absolute; top: 19px; left: 16.667%; height: 2px; border-radius: 2px; }
+.phasen__leiste::before { right: 16.667%; background: var(--ph-linie); }
+.phasen__leiste::after { width: calc(66.667% * var(--phasen-stand, 0)); background: var(--ph-licht); transition: width 0.45s var(--ph-weg); }
+.phasen__eintrag { position: relative; z-index: 1; display: flex; justify-content: center; }
+.phasen__link { display: flex; flex-direction: column; align-items: center; padding: 0 10px 4px; border-radius: 4px; color: var(--ph-name); text-align: center; text-decoration: none; }
+.phasen__link:focus-visible { outline: 2px solid var(--ph-fokus); outline-offset: 6px; }
+.phasen__ziffer {
+  display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--ph-ziffer-rand); border-radius: 50%;
+  background: var(--ph-ziffer-grund); color: var(--ph-ziffer-text); font-family: "Source Serif 4", Georgia, serif; font-size: 16px; line-height: 1;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+.phasen__name { margin-top: 12px; color: var(--ph-name); transition: color 0.3s ease; }
+.phasen__dauer { margin-top: 2px; font-size: 0.875rem; color: var(--ph-dauer); }
+.phasen__link:hover .phasen__ziffer { border-color: var(--ph-davor); color: var(--ph-name-aktiv); }
+.phasen__link:hover .phasen__name { color: var(--ph-name-aktiv); }
+.phasen__link.ist-davor .phasen__ziffer { border-color: var(--ph-davor); color: var(--ph-davor); }
+.phasen__link[aria-selected="true"] .phasen__ziffer {
+  border-color: transparent; background: var(--ph-licht); color: var(--white, #FFFFFF); font-weight: 600;
+}
+.phasen__link[aria-selected="true"] .phasen__name { color: var(--ph-name-aktiv); font-weight: 600; }
+
+
+/* Karte einer Phase */
+.phasen__rahmen { position: relative; z-index: 1; }
+.phasen__buehne { display: grid; gap: 24px; }
+.phasen__phase { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; gap: 0 56px; scroll-margin-top: 180px; color: var(--ink, #0A1325); }
+.phasen__phase.tile { padding: 40px 44px 44px; }
+.phasen__kopf { grid-column: 1 / -1; margin-bottom: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--line-soft, #E3E7EC); }
+.phasen__titelzeile { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 8px; }
+.phasen__phase h3 { margin: 0; font-size: 30px; line-height: 1.15; color: var(--ink, #0A1325); }
+.phasen__merkmale { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.phasen__merkmale li { padding: 4px 12px; border: 1px solid rgba(44, 105, 152, 0.2); border-radius: 3px; background: rgba(44, 105, 152, 0.06); font-size: 0.8125rem; font-weight: 500; color: var(--accent, #2C6998); }
+.phasen__spalte { align-self: start; }
+.phasen__label, .phasen__kurz dt { margin: 0 0 8px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-muted, #3D4A5C); }
+.phasen__kurz { margin: 0; }
+.phasen__kurz dd { margin: 0; }
+.phasen__ergebnis dd { font-size: 1.0625rem; font-weight: 500; line-height: 1.55; color: var(--ink, #0A1325); }
+.phasen__nutzen { margin-top: 24px; }
+.phasen__nutzen dd { color: var(--ink-muted, #3D4A5C); }
+.phasen__block { margin-top: 28px; }
+.phasen__spalte:last-child > .phasen__block:first-child { margin-top: 0; }
+.phasen__block p:not(.phasen__label) { margin: 0; color: var(--ink-muted, #3D4A5C); }
+.phasen__passt { padding: 16px 20px; border-left: 2px solid var(--accent, #2C6998); border-radius: 0 4px 4px 0; background: rgba(44, 105, 152, 0.05); }
+.phasen__haken, .phasen__extra { margin: 0; padding: 0; list-style: none; color: var(--ink-muted, #3D4A5C); }
+.phasen__haken li { position: relative; padding: 10px 0 10px 32px; border-top: 1px solid var(--line-soft, #E3E7EC); }
+.phasen__haken li:first-child { border-top: 0; padding-top: 2px; }
+.phasen__haken li::before {
+  content: ""; position: absolute; left: 0; top: 13px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--accent, #2C6998) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.6 8.4l2.9 2.9 5.9-6.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.phasen__haken li:first-child::before { top: 4px; }
+.phasen__extra li { position: relative; padding-left: 32px; }
+.phasen__extra li + li { margin-top: 14px; }
+.phasen__extra li::before {
+  content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9.25' fill='none' stroke='%232C6998' stroke-width='1.5'/%3E%3Cpath d='M10 6v8M6 10h8' stroke='%232C6998' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
+.phasen__extra strong { display: block; color: var(--ink, #0A1325); font-weight: 600; }
+.phasen__sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Pfeile: liegen fest auf der Karte, nur der Inhalt wechselt */
+.phasen__steuerung { position: absolute; z-index: 2; top: 40px; right: 40px; display: flex; align-items: center; gap: 10px; }
+.phasen__steuerung[hidden] { display: none !important; }
+.phasen__zaehler { display: none; }
+.phasen__pfeil {
+  display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 1px solid var(--line, #D5DBE3); border-radius: 50%;
+  background: #fff; color: var(--ink, #0A1325); font: inherit; cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+.phasen__pfeil svg { display: block; width: 20px; height: 20px; transition: transform 0.2s var(--ph-weg); }
+.phasen__pfeil--weiter { border-color: var(--accent-bright, #2C8ECF); background: var(--accent-bright, #2C8ECF); color: #fff; }
+.phasen__pfeil:hover { border-color: var(--accent, #2C6998); color: var(--accent, #2C6998); }
+.phasen__pfeil--weiter:hover { border-color: var(--accent, #2C6998); background: var(--accent, #2C6998); color: #fff; }
+.phasen__pfeil--zurueck:hover svg { transform: translateX(-3px); }
+.phasen__pfeil--weiter:hover svg { transform: translateX(3px); }
+.phasen__pfeil:focus-visible { outline: 2px solid var(--accent-bright, #2C8ECF); outline-offset: 3px; }
+.phasen__pfeil[aria-disabled="true"], .phasen__pfeil[aria-disabled="true"]:hover { border-color: var(--line-soft, #E3E7EC); background: #fff; color: var(--line, #D5DBE3); cursor: default; }
+.phasen__pfeil[aria-disabled="true"]:hover svg { transform: none; }
+
+/* Mit Skript: eine feste Karte, die Phasen liegen im selben Rasterfeld. Die Karte behält so die Höhe der längsten Phase.
+   Der Inhalt gleitet in Leserichtung herein: vorwärts von rechts, rückwärts von links. */
+.phasen--reiter .phasen__rahmen {
+  overflow: hidden; border-radius: 4px; background: #fff;
+}
+.phasen:not(.phasen--dunkel).phasen--reiter .phasen__rahmen { border: 1px solid var(--line, #D5DBE3); }
+.phasen--reiter .phasen__buehne { gap: 0; }
+.phasen--reiter .phasen__phase.tile { border: 0; border-radius: 0; background: transparent; }
+.phasen--reiter .phasen__kopf { padding-right: 120px; }
+.phasen--reiter .phasen__phase {
+  grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(40px);
+  transition: opacity 0.18s ease, transform 0.45s var(--ph-weg), visibility 0s linear 0.45s;
+}
+.phasen--reiter .phasen__phase.ist-davor { transform: translateX(-40px); }
+.phasen--reiter .phasen__phase.is-offen {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity 0.3s ease 0.12s, transform 0.45s var(--ph-weg) 0.06s, visibility 0s linear 0s;
+}
+@keyframes phasen-rein-vor { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+@keyframes phasen-rein-zurueck { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 720px) {
+  .phasen { margin-top: 40px; }
+  .phasen__leiste { margin-bottom: 28px; }
+  .phasen__leiste::before, .phasen__leiste::after { top: 17px; }
+  .phasen__link { padding-inline: 4px; }
+  .phasen__ziffer { width: 36px; height: 36px; font-size: 15px; }
+  .phasen__dauer { display: none; }
+  .phasen__phase { grid-template-columns: minmax(0, 1fr); }
+  .phasen__phase.tile { padding: 28px 22px 24px; }
+  .phasen__kopf { margin-bottom: 24px; padding-bottom: 22px; }
+  .phasen__phase h3 { font-size: 26px; }
+  .phasen__spalte:last-child > .phasen__block:first-child { margin-top: 28px; }
+  .phasen--reiter .phasen__kopf { padding-right: 0; }
+  .phasen--reiter .phasen__phase { display: none; opacity: 1; visibility: visible; transform: none; transition: none; }
+  .phasen--reiter .phasen__phase.is-offen { display: grid; animation: phasen-rein-vor 0.4s var(--ph-weg); }
+  .phasen--reiter[data-richtung="zurueck"] .phasen__phase.is-offen { animation-name: phasen-rein-zurueck; }
+  .phasen__steuerung { position: static; padding: 16px 22px 22px; border-top: 1px solid var(--line-soft, #E3E7EC); }
+  .phasen__zaehler { display: block; margin-right: auto; font-size: 14px; font-weight: 500; color: var(--ink-muted, #3D4A5C); }
+  .phasen__phase { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phasen__leiste::after, .phasen__ziffer, .phasen__name, .phasen__pfeil, .phasen__pfeil svg,
+  .phasen--reiter .phasen__phase, .phasen--reiter .phasen__phase.is-offen { transition: none; }
+  .phasen--reiter .phasen__phase, .phasen--reiter .phasen__phase.ist-davor { transform: none; }
+  .phasen--reiter .phasen__phase.is-offen { animation: none; }
+  .phasen__pfeil:hover svg { transform: none; }
+}
+
+/* Abschnitt auf dunklem Grund (wie der Einstieg) */
+.section.kw-dunkel { background: var(--navy, #061424); color: rgba(255, 255, 255, 0.78); }
+.kw-dunkel h2 { color: #fff; }
+.kw-dunkel .kw-lead { color: rgba(255, 255, 255, 0.75); }
+.kw-dunkel .kw-hinweise { border-top-color: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.7); }
+.kw-dunkel .kw-hinweise p:first-child { color: #fff; }
+
+/* Hinweise unter dem Prozess */
+.kw-hinweise { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line, #D5DBE3); color: var(--ink-muted, #3D4A5C); }
+.kw-hinweise p { margin: 0; }
+.kw-hinweise p:first-child { color: var(--ink, #0A1325); font-weight: 600; }
+
+/* Zwischen-Aufruf */
+.section.kw-reminder { padding-block: 48px; }
+.kw-reminder__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.kw-reminder__inner p { margin: 0; max-width: 46ch; font-size: 1.25rem; line-height: 1.4; }
+
+/* Gegenüberstellung */
+.kw-compare { width: 100%; margin-top: 40px; border-collapse: separate; border-spacing: 0; }
+.kw-compare th { text-align: left; padding: 0 20px 12px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-muted, #3D4A5C); }
+.kw-compare td { vertical-align: top; padding: 18px 20px; border-top: 1px solid var(--line, #D5DBE3); }
+.kw-compare td:first-child { width: 42%; color: var(--ink-muted, #3D4A5C); }
+.kw-compare td:last-child { background: var(--paper, #FAFAFA); border-left: 1px solid var(--line, #D5DBE3); border-right: 1px solid var(--line, #D5DBE3); }
+.kw-compare tbody tr:last-child td { border-bottom: 1px solid var(--line, #D5DBE3); }
+.kw-compare td:last-child span { display: block; padding-left: 28px; position: relative; }
+.kw-compare td:last-child span::before {
+  content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent, #2C6998) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.6 8.4l2.9 2.9 5.9-6.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* Profile */
+.kw-profile { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 64px); align-items: start; margin-top: 40px; }
+.kw-profile__photo { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; background: #fff; border: 1px solid var(--line, #D5DBE3); }
+/* Bildmarke: feste Masse, damit nichts springt, solange die Datei fehlt */
+.kw-profile__body h3 { margin: 0 0 6px; }
+.kw-profile__body .eyebrow { margin-bottom: 16px; }
+.kw-profile__body > p { color: var(--ink-muted, #3D4A5C); }
+.kw-profile__body > p.kw-profile__link { margin: 24px 0 0; }
+.kw-profile__edu { font-size: 0.875rem; padding-top: 14px; border-top: 1px solid var(--line, #D5DBE3); }
+.kw-quote { margin: 24px 0 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent, #2C6998); }
+.kw-quote blockquote { margin: 0; font-size: 1.125rem; line-height: 1.45; color: var(--ink, #0A1325); }
+.kw-quote blockquote p { margin: 0; }
+.kw-quote figcaption { margin-top: 8px; font-size: 0.875rem; color: var(--ink-muted, #3D4A5C); }
+
+/* Verweis KI-Governance */
+.kw-gov { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.kw-gov p { color: var(--ink-muted, #3D4A5C); margin-top: 0; }
+
+/* Schluss-Aufruf: Kasten wie das Erstgespräch der Startseite, weiss auf Papier */
+.kw-final .cta { background: var(--white); }
+
+/* Fester Button auf dem Handy */
+.kw-mobile-cta { display: none; }
+
+@media (max-width: 1023px) {
+  .kw-hero__grid, .kw-check, .kw-gov, .kw-profile { grid-template-columns: 1fr; }
+  .kw-card { max-width: 520px; }
+  .kw-profile__photo { max-width: 240px; }
+  .kw-mobile-cta {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96); border-top: 1px solid var(--line, #D5DBE3);
+    transform: translateY(110%); visibility: hidden; transition: transform 0.25s ease, visibility 0.25s;
+  }
+  .kw-mobile-cta.is-shown { transform: none; visibility: visible; }
+  .kw-mobile-cta .btn { width: 100%; justify-content: center; }
+}
+@media (max-width: 719px) {
+  .kw-tiles { grid-template-columns: 1fr; }
+  .kw-hero__grid .btn, .kw-check .btn, .kw-reminder__inner .btn { width: 100%; justify-content: center; }
+  .kw-compare thead { display: none; }
+  .kw-compare, .kw-compare tbody, .kw-compare tr, .kw-compare td { display: block; width: 100%; }
+  .kw-compare tr { padding: 18px 0; border-top: 1px solid var(--line, #D5DBE3); }
+  .kw-compare td, .kw-compare td:first-child { width: 100%; padding: 0; border: 0; }
+  .kw-compare td:first-child { margin-bottom: 10px; }
+  .kw-compare td:last-child { padding: 14px 16px; border: 1px solid var(--line, #D5DBE3); border-radius: 4px; }
+  .kw-compare tbody tr:last-child td { border-bottom: 0; }
+  .kw-compare tbody tr:last-child td:last-child { border-bottom: 1px solid var(--line, #D5DBE3); }
+  .kw-compare td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-muted, #3D4A5C); }
+  .kw-tile p, .kw-compare td, .kw-profile__body > p { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw-band__track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+  .kw-band__group { flex-wrap: wrap; justify-content: center; }
+  .kw-band__group[aria-hidden="true"] { display: none; }
+  .kw-js .kw-card .kw-checks li::before { opacity: 1; transform: none; transition: none; }
+  .kw-mobile-cta { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="header">
+  <div class="container header__bar">
+    <a class="header__logo" href="index.html" aria-label="Brightup, Startseite"><img src="assets/img/brightup-wordmark-white.png" alt="Brightup" width="890" height="194"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <a href="index.html#angebot">Angebot</a>
+      <a href="index.html#vorgehen">Vorgehen</a>
+      <a href="ki-wertschoepfung.html" aria-current="page">KI-Wertschöpfung</a>
+      <a href="index.html#cases">Cases</a>
+      <a href="index.html#ueber">Über uns</a>
+      <a class="btn btn--ghost" href="https://cal.com/daniel-kramer-brightup/ki-reifegrad-check" data-termin target="_blank" rel="noopener">KI-Reifegrad-Check vereinbaren</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+
+  <!-- 2 Einstieg -->
+  <section class="hero kw-hero" aria-labelledby="h-start">
+    <div class="container hero__inner kw-hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow hero__eyebrow">KI-Wertschöpfung für Banken und Versicherer</p>
+        <h1 id="h-start">Wo lohnt sich KI für Ihr Unternehmen?</h1>
+        <p class="hero__second">Im kostenlosen KI-Reifegrad-Check erhalten Sie in 30&nbsp;Minuten eine erste Einschätzung.</p>
+        <p class="hero__sub">Wir legen mit Ihnen die Richtung fest und wählen die Anwendungsfälle, die zuerst kommen. Danach begleiten wir Ihre Teams, bis sie damit arbeiten.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="https://cal.com/daniel-kramer-brightup/ki-reifegrad-check" data-termin target="_blank" rel="noopener">KI-Reifegrad-Check vereinbaren</a>
+          <a class="link link--light" href="#reifegrad-check">So läuft der Check ab</a>
+        </div>
+        <p class="kw-hero__note">30&nbsp;Minuten, kostenlos, unverbindlich</p>
+      </div>
+      <aside class="kw-card" aria-labelledby="h-karte">
+        <p class="kw-card__title" id="h-karte">KI-Reifegrad-Check</p>
+        <p class="kw-card__sub">Das bekommen Sie</p>
+        <ul class="kw-checks">
+          <li>eine erste Einschätzung, wo Ihr Unternehmen beim Einsatz von KI steht</li>
+          <li>zwei&nbsp;bis&nbsp;drei konkrete nächste Schritte</li>
+          <li>die Zusammenfassung schriftlich auf einer Seite</li>
+        </ul>
+        <p class="kw-card__foot">Kostenlos. 30&nbsp;Minuten mit Daniel Krämer.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3 Laufband -->
+  <section class="kw-band" aria-label="Merkmale von Brightup">
+    <div class="kw-band__track">
+      <ul class="kw-band__group"><li>Für Institute unter BaFin- und FINMA-Aufsicht</li><li>Unabhängig von Softwareanbietern</li><li>Erfahrung aus der Unternehmensberatung</li><li>Für Deutschland und die Schweiz</li><li>Für Institute unter BaFin- und FINMA-Aufsicht</li><li>Unabhängig von Softwareanbietern</li><li>Erfahrung aus der Unternehmensberatung</li><li>Für Deutschland und die Schweiz</li></ul>
+      <ul class="kw-band__group" aria-hidden="true"><li>Für Institute unter BaFin- und FINMA-Aufsicht</li><li>Unabhängig von Softwareanbietern</li><li>Erfahrung aus der Unternehmensberatung</li><li>Für Deutschland und die Schweiz</li><li>Für Institute unter BaFin- und FINMA-Aufsicht</li><li>Unabhängig von Softwareanbietern</li><li>Erfahrung aus der Unternehmensberatung</li><li>Für Deutschland und die Schweiz</li></ul>
+    </div>
+  </section>
+
+  <!-- 4 Schmerzpunkte -->
+  <section class="section" aria-labelledby="h-lage">
+    <div class="container">
+      <div class="stack">
+        <div class="gradbar" aria-hidden="true"></div>
+        <h2 class="h2" id="h-lage">Was hält KI in Ihrem Unternehmen auf?</h2>
+        <p class="kw-lead">Diese vier Situationen sehen wir in Projekten immer wieder. Jede führt zu einer Phase unserer Arbeit.</p>
+      </div>
+      <div class="kw-tiles">
+        <article class="tile kw-tile">
+          <svg class="kw-picto" viewBox="0 0 72 44" aria-hidden="true" focusable="false">
+            <path class="p-line p-dash" d="M6 30 L19 12 L31 33 L44 15 L56 31 L66 10"/>
+            <circle class="p-acc" cx="6" cy="30" r="4.6"/>
+            <circle class="p-dot" cx="19" cy="12" r="4"/><circle class="p-dot" cx="31" cy="33" r="4"/>
+            <circle class="p-dot" cx="44" cy="15" r="4"/><circle class="p-dot" cx="56" cy="31" r="4"/>
+            <circle class="p-dot" cx="66" cy="10" r="4"/>
+          </svg>
+          <h3>Es fehlt eine klare Linie für KI.</h3>
+          <p>Mehrere Bereiche starten eigene KI-Vorhaben, ohne dass jemand sie gemeinsam steuert. Offen bleibt, welche am meisten Nutzen bringen und welches Risiko dafür vertretbar ist.</p>
+          <a class="link" href="#analyse">Phase 1: Analyse</a>
+        </article>
+        <article class="tile kw-tile">
+          <svg class="kw-picto" viewBox="0 0 72 44" aria-hidden="true" focusable="false">
+            <circle class="p-acc" cx="7" cy="12" r="4.6"/>
+            <circle class="p-dot" cx="19" cy="12" r="4"/><circle class="p-dot" cx="31" cy="12" r="4"/><circle class="p-dot" cx="43" cy="12" r="4"/>
+            <circle class="p-dot" cx="55" cy="12" r="4"/><circle class="p-dot" cx="67" cy="12" r="4"/>
+            <circle class="p-dot" cx="7" cy="32" r="4"/><circle class="p-dot" cx="19" cy="32" r="4"/><circle class="p-dot" cx="31" cy="32" r="4"/>
+            <circle class="p-dot" cx="43" cy="32" r="4"/><circle class="p-dot" cx="55" cy="32" r="4"/><circle class="p-dot" cx="67" cy="32" r="4"/>
+          </svg>
+          <h3>KI-Werkzeuge sind da, aber kaum jemand nutzt sie.</h3>
+          <p>Die Lizenzen sind bezahlt. Wer die Werkzeuge wofür nutzt und was das bringt, ist kaum bekannt.</p>
+          <a class="link" href="#analyse">Phase 1: Analyse</a>
+        </article>
+        <article class="tile kw-tile">
+          <svg class="kw-picto" viewBox="0 0 72 44" aria-hidden="true" focusable="false">
+            <path class="p-line" d="M24 8 A14 14 0 1 1 11.9 15"/>
+            <path class="p-acc-line" d="M14.3 18.7 L13.9 11.5 L7.4 14.7"/>
+            <circle class="p-acc" cx="24" cy="22" r="4"/>
+            <path class="p-line p-dash" d="M44 22 H58"/>
+            <path class="p-line" d="M65 13 V31"/>
+          </svg>
+          <h3>Piloten bleiben Piloten.</h3>
+          <p>Einzelne Anwendungen funktionieren im Test. Für den Schritt in den Betrieb fehlen der Freigabeweg und geübte Teams.</p>
+          <a class="link" href="#umsetzung">Phase 2: Umsetzung</a>
+        </article>
+        <article class="tile kw-tile">
+          <svg class="kw-picto" viewBox="0 0 72 44" aria-hidden="true" focusable="false">
+            <circle class="p-acc" cx="9" cy="23" r="6"/>
+            <path class="p-line p-dash" d="M20 23 H33"/>
+            <circle class="p-dot" cx="46" cy="12" r="4"/><circle class="p-dot" cx="59" cy="10" r="4"/>
+            <circle class="p-dot" cx="52" cy="25" r="4"/><circle class="p-dot" cx="65" cy="24" r="4"/>
+            <circle class="p-dot" cx="58" cy="37" r="4"/>
+          </svg>
+          <h3>Die KI-Beauftragte ist auf sich allein gestellt.</h3>
+          <p>Eine Person soll KI im ganzen Unternehmen voranbringen, oft neben ihrer eigentlichen Aufgabe. Ihr fehlen ein fester Ansprechpartner und ein Plan, den die Geschäftsleitung mitträgt.</p>
+          <a class="link" href="#betrieb">Phase 3: Betrieb</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 KI-Reifegrad-Check -->
+  <section class="section section--paper" id="reifegrad-check" aria-labelledby="h-check">
+    <div class="container kw-check">
+      <div class="kw-check__intro">
+        <div class="stack">
+          <div class="gradbar" aria-hidden="true"></div>
+          <p class="eyebrow">Kostenlos, 30&nbsp;Minuten</p>
+          <h2 class="h2" id="h-check">So läuft der <span class="kw-nb">KI-Reifegrad-Check</span> ab</h2>
+        </div>
+        <p>Wir gehen mit Ihnen vier Felder durch und ordnen ein, wo Ihr Unternehmen steht. Ob es danach weitergeht, entscheiden Sie.</p>
+        <div class="kw-fit">
+          <p class="kw-label">Passt, wenn</p>
+          <p>Sie verantworten KI in einer Bank oder Versicherung und wollen wissen, was als Nächstes sinnvoll ist.</p>
+        </div>
+        <p class="kw-person">Das Gespräch führt Daniel Krämer, zuvor Berater bei Gartner Consulting.</p>
+        <a class="btn btn--primary" href="https://cal.com/daniel-kramer-brightup/ki-reifegrad-check" data-termin target="_blank" rel="noopener">KI-Reifegrad-Check vereinbaren</a>
+      </div>
+      <ol class="kw-steps">
+        <li class="kw-step">
+          <span class="kw-step__num" aria-hidden="true">01</span>
+          <h3>Termin wählen</h3>
+          <p>Sie wählen einen Termin. Eine Vorbereitung ist nicht nötig.</p>
+        </li>
+        <li class="kw-step">
+          <span class="kw-step__num" aria-hidden="true">02</span>
+          <h3>Gespräch</h3>
+          <p>Wir besprechen vier Felder: Strategie und Steuerung, Nutzung der Werkzeuge, Weg vom Piloten in den Betrieb, Verantwortung. Jedes Feld betrachten wir nach Nutzen und Risiko.</p>
+        </li>
+        <li class="kw-step">
+          <span class="kw-step__num" aria-hidden="true">03</span>
+          <h3>Einschätzung</h3>
+          <p>Sie erhalten eine erste Einschätzung und zwei&nbsp;bis&nbsp;drei konkrete nächste Schritte, danach schriftlich auf einer Seite.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6 So arbeiten wir. Baustein .phasen: Leiste aus Links auf die Sprungmarken, darunter je Phase ein abgegrenzter Block (.phasen__phase).
+       Das Skript macht daraus Reiter mit festen Pfeilen auf der Karte; ohne Skript stehen alle Phasen untereinander. -->
+  <section class="section kw-dunkel" id="so-arbeiten-wir" aria-labelledby="h-arbeit">
+    <div class="container">
+      <div class="stack">
+        <div class="gradbar" aria-hidden="true"></div>
+        <h2 class="h2" id="h-arbeit">So arbeiten wir</h2>
+        <p class="kw-lead">Jede Phase hat ein eigenes Ergebnis. Sie steigen dort ein, wo Ihr Unternehmen steht.</p>
+      </div>
+      <div class="phasen phasen--dunkel" data-phasen data-phasen-label="Phasen der Zusammenarbeit">
+        <ol class="phasen__leiste">
+          <li class="phasen__eintrag"><a class="phasen__link" href="#analyse"><span class="phasen__ziffer" aria-hidden="true">01</span><span class="phasen__name"><span class="phasen__sr">Phase 1: </span>Analyse</span><span class="phasen__dauer">2&nbsp;bis&nbsp;3&nbsp;Wochen</span></a></li>
+          <li class="phasen__eintrag"><a class="phasen__link" href="#umsetzung"><span class="phasen__ziffer" aria-hidden="true">02</span><span class="phasen__name"><span class="phasen__sr">Phase 2: </span>Umsetzung</span><span class="phasen__dauer">4&nbsp;bis&nbsp;6&nbsp;Wochen</span></a></li>
+          <li class="phasen__eintrag"><a class="phasen__link" href="#betrieb"><span class="phasen__ziffer" aria-hidden="true">03</span><span class="phasen__name"><span class="phasen__sr">Phase 3: </span>Betrieb</span><span class="phasen__dauer">laufend</span></a></li>
+        </ol>
+        <div class="phasen__rahmen">
+        <div class="phasen__buehne">
+
+          <!-- Phase 1: Analyse -->
+          <article class="phasen__phase tile" id="analyse" aria-labelledby="titel-analyse">
+            <header class="phasen__kopf">
+              <p class="eyebrow eyebrow--accent">Phase 1 von 3</p>
+              <div class="phasen__titelzeile">
+                <h3 id="titel-analyse">Analyse</h3>
+                <ul class="phasen__merkmale" aria-label="Merkmale"><li>2&nbsp;bis&nbsp;3&nbsp;Wochen</li></ul>
+              </div>
+            </header>
+            <div class="phasen__spalte">
+              <dl class="phasen__kurz">
+                <div class="phasen__ergebnis"><dt>Ergebnis</dt><dd>Ihre Geschäftsleitung erhält eine Vorlage mit 3&nbsp;bis&nbsp;5 KI-Anwendungen in klarer Reihenfolge, je mit Nutzen, Aufwand und Risiko.</dd></div>
+                <div class="phasen__nutzen"><dt>Ihr Nutzen</dt><dd>Sie setzen Zeit und Budget nur dort ein, wo sich KI lohnt und die Freigabe machbar ist.</dd></div>
+              </dl>
+              <div class="phasen__block phasen__passt">
+                <p class="phasen__label">Passt, wenn</p>
+                <p>Sie wollen KI gezielt einsetzen, wissen aber noch nicht, wo Ihr Unternehmen steht und womit Sie anfangen.</p>
+              </div>
+            </div>
+            <div class="phasen__spalte">
+              <div class="phasen__block">
+                <p class="phasen__label">Das bekommen Sie</p>
+                <ul class="phasen__haken">
+                  <li>eine klare Einschätzung, wo Ihr Unternehmen beim Einsatz von KI steht, mit der heutigen Nutzung je Bereich</li>
+                  <li>3&nbsp;bis&nbsp;5 Anwendungsfälle, die sich lohnen, in einer klaren Reihenfolge und jeweils mit Nutzen, Aufwand und Risiko</li>
+                  <li>konkrete Empfehlungen und eine Vorlage, mit der Ihre Geschäftsleitung über den nächsten Schritt entscheidet</li>
+                </ul>
+              </div>
+              <div class="phasen__block">
+                <p class="phasen__label">So gehen wir vor</p>
+                <p>Wir sprechen mit Mitarbeitenden aus 2&nbsp;bis&nbsp;3&nbsp;Bereichen. Wir sehen uns an, wo und wofür KI heute genutzt wird. Jede Idee prüfen wir auf Nutzen und Risiko zugleich.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Phase 2: Umsetzung -->
+          <article class="phasen__phase tile" id="umsetzung" aria-labelledby="titel-umsetzung">
+            <header class="phasen__kopf">
+              <p class="eyebrow eyebrow--accent">Phase 2 von 3</p>
+              <div class="phasen__titelzeile">
+                <h3 id="titel-umsetzung">Umsetzung</h3>
+                <ul class="phasen__merkmale" aria-label="Merkmale"><li>4&nbsp;bis&nbsp;6&nbsp;Wochen</li></ul>
+              </div>
+            </header>
+            <div class="phasen__spalte">
+              <dl class="phasen__kurz">
+                <div class="phasen__ergebnis"><dt>Ergebnis</dt><dd>Ihre Geschäftsleitung hat die KI-Strategie genehmigt. Für die ersten zwei Anwendungen steht der Ablauf, die Unterlagen für die Freigabe liegen vor, und das Team ist geschult.</dd></div>
+                <div class="phasen__nutzen"><dt>Ihr Nutzen</dt><dd>Ihre Teams können die ersten Anwendungen ab der Freigabe im Tagesgeschäft nutzen, und Sie belegen die Nutzung mit Kennzahlen.</dd></div>
+              </dl>
+              <div class="phasen__block phasen__passt">
+                <p class="phasen__label">Passt, wenn</p>
+                <p>Sie wissen, was zuerst kommt. Jetzt sollen die ersten Anwendungen in den Alltag.</p>
+              </div>
+            </div>
+            <div class="phasen__spalte">
+              <div class="phasen__block">
+                <p class="phasen__label">Das bekommen Sie</p>
+                <ul class="phasen__haken">
+                  <li>eine KI-Strategie, über die Ihre Geschäftsleitung entscheiden kann</li>
+                  <li>die ersten Anwendungen im Alltag</li>
+                  <li>Teams, die selbstständig weitermachen</li>
+                  <li>Kennzahlen, an denen Sie den Fortschritt sehen</li>
+                </ul>
+              </div>
+              <div class="phasen__block">
+                <p class="phasen__label">So gehen wir vor</p>
+                <p>Wir bereiten die Freigabe vor und bringen die Anwendungen mit Ihren vorhandenen Werkzeugen in die Abläufe. Ihre Leute lernen dabei am echten Fall.</p>
+              </div>
+              <div class="phasen__block">
+                <p class="phasen__label">Zusätzlich möglich</p>
+                <ul class="phasen__extra">
+                  <li><strong>Schulung nach Rolle</strong>Ihre Leute lernen KI an ihren eigenen Aufgaben. Das ist eine Massnahme zur <span class="kw-nb">KI-Kompetenz</span> nach Art.&nbsp;4 der <span class="kw-nb">KI-Verordnung</span>.</li>
+                  <li><strong>Hilfe für einen Piloten</strong>Steckt ein einzelner Pilot fest, bringen wir ihn in den Betrieb.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Phase 3: Betrieb -->
+          <article class="phasen__phase tile" id="betrieb" aria-labelledby="titel-betrieb">
+            <header class="phasen__kopf">
+              <p class="eyebrow eyebrow--accent">Phase 3 von 3</p>
+              <div class="phasen__titelzeile">
+                <h3 id="titel-betrieb">Betrieb</h3>
+                <ul class="phasen__merkmale" aria-label="Merkmale"><li>laufend</li><li>Bericht jedes Quartal</li></ul>
+              </div>
+            </header>
+            <div class="phasen__spalte">
+              <dl class="phasen__kurz">
+                <div class="phasen__ergebnis"><dt>Ergebnis</dt><dd>Jedes Quartal erhält Ihre Geschäftsleitung einen Bericht zu Nutzung und Wirkung und die Anwendungen für das nächste Quartal.</dd></div>
+                <div class="phasen__nutzen"><dt>Ihr Nutzen</dt><dd>Sie steuern KI wie mit einem eigenen Team, und Ihre KI-Verantwortlichen haben einen festen Ansprechpartner.</dd></div>
+              </dl>
+              <div class="phasen__block phasen__passt">
+                <p class="phasen__label">Passt, wenn</p>
+                <p>Die ersten Anwendungen laufen. Jetzt soll die Nutzung wachsen, und die Geschäftsleitung will sehen, was sie bringt.</p>
+              </div>
+            </div>
+            <div class="phasen__spalte">
+              <div class="phasen__block">
+                <p class="phasen__label">Jedes Quartal bekommen Sie</p>
+                <ul class="phasen__haken">
+                  <li>einen kurzen Bericht für die Geschäftsleitung, wie KI genutzt wird und was sie bringt</li>
+                  <li>die Anwendungen für das nächste Quartal</li>
+                  <li>einen festen Ansprechpartner für Ihre KI-Verantwortlichen</li>
+                </ul>
+              </div>
+              <div class="phasen__block">
+                <p class="phasen__label">So gehen wir vor</p>
+                <p>Wir legen jedes Quartal neu fest, was zuerst kommt, und messen, wie KI genutzt wird.</p>
+              </div>
+              <div class="phasen__block">
+                <p class="phasen__label">Zusätzlich möglich</p>
+                <ul class="phasen__extra">
+                  <li><strong>Weitere Teams</strong>Wir bringen KI auch in die nächsten Teams.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <div class="phasen__steuerung" hidden>
+          <span class="phasen__zaehler" aria-hidden="true">01 / 03</span>
+          <button class="phasen__pfeil phasen__pfeil--zurueck" type="button" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="phasen__pfeil phasen__pfeil--weiter" type="button" aria-label="Weiter"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="phasen__sr" aria-live="polite"></p>
+        </div>
+        </div>
+      </div>
+      <div class="kw-hinweise">
+        <p>Sie können in jeder Phase einsteigen.</p>
+        <p>Muss etwas gebaut oder technisch angebunden werden, übernehmen das Partner.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Zwischen-Aufruf -->
+  <section class="section section--paper kw-reminder" aria-label="KI-Reifegrad-Check vereinbaren">
+    <div class="container kw-reminder__inner">
+      <p>Welche Phase zu Ihrem Unternehmen passt, klären wir im kostenlosen KI-Reifegrad-Check.</p>
+      <a class="btn btn--primary" href="https://cal.com/daniel-kramer-brightup/ki-reifegrad-check" data-termin target="_blank" rel="noopener">KI-Reifegrad-Check vereinbaren</a>
+    </div>
+  </section>
+
+  <!-- 8 Gegenüberstellung -->
+  <section class="section" aria-labelledby="h-vergleich">
+    <div class="container">
+      <div class="stack">
+        <div class="gradbar" aria-hidden="true"></div>
+        <h2 class="h2" id="h-vergleich">Von der Strategie bis in die Umsetzung</h2>
+      </div>
+      <table class="kw-compare">
+        <thead><tr><th scope="col">Üblicher Weg</th><th scope="col">Bei Brightup</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Üblicher Weg">Die KI-Strategie endet als Foliensatz.</td><td data-label="Bei Brightup"><span>Jede Empfehlung nennt den nächsten Schritt. Auf Wunsch setzen wir ihn mit Ihnen um.</span></td></tr>
+          <tr><td data-label="Üblicher Weg">Eine neue Software soll das Problem lösen.</td><td data-label="Bei Brightup"><span>Wir arbeiten mit den Werkzeugen, die Sie schon haben. Wir verkaufen keine Software und nehmen keine Provisionen von Anbietern.</span></td></tr>
+          <tr><td data-label="Üblicher Weg">Fachbereich und Compliance prüfen nacheinander.</td><td data-label="Bei Brightup"><span>Wir prüfen Nutzen und Risiko zusammen. Jede Empfehlung enthält die Risikoeinschätzung für die Freigabe.</span></td></tr>
+          <tr><td data-label="Üblicher Weg">Ein Projekt über Monate, abgerechnet nach Aufwand.</td><td data-label="Bei Brightup"><span>Feste Schritte mit festem Umfang. Die Analyse dauert 2&nbsp;bis&nbsp;3&nbsp;Wochen.</span></td></tr>
+          <tr><td data-label="Üblicher Weg">Andere Personen verkaufen, andere setzen um.</td><td data-label="Bei Brightup"><span>Wer mit Ihnen spricht, arbeitet auch im Projekt mit.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 9 Profile. [OFFEN: Profil von Faisal] Wechsler mit zwei Reitern, sobald es vorliegt (Vorlage am Ende des Abschnitts). -->
+  <section class="section section--paper" id="profile" aria-labelledby="h-profile">
+    <div class="container">
+      <div class="stack">
+        <div class="gradbar" aria-hidden="true"></div>
+        <h2 class="h2" id="h-profile">Mit wem Sie sprechen</h2>
+      </div>
+      <div class="kw-profile">
+        <!-- Foto: Datei assets/img/daniel-kraemer.jpg, Hochformat 2:3. Feste Masse halten den Platz, solange die Datei fehlt. -->
+        <img class="kw-profile__photo" src="assets/img/daniel-kraemer.jpg" alt="Daniel Krämer" width="480" height="720" loading="lazy" decoding="async">
+        <div class="kw-profile__body">
+          <h3>Daniel Krämer</h3>
+          <p class="eyebrow">Senior-Berater für KI-Strategie</p>
+          <p>Daniel Krämer ist seit 2020 in der Unternehmensberatung tätig und berät Finanzinstitute zu KI-Strategie, zur Auswahl der richtigen KI-Vorhaben und zur Befähigung von Führungskräften. Bei Gartner Consulting hat er an über 20 Strategie- und Transformationsprojekten mitgearbeitet. Seine Projekte führten ihn zu fünf Banken und einem Versicherer, darunter eine Zentralbank, eine internationale Entwicklungsbank mit über 140 KI-Vorhaben und eine britische Bausparkasse (Top&nbsp;5). 2026 hat er bei einer niederländischen Nachhaltigkeitsbank die Digital- und KI-Reife mit 15 Führungskräften erhoben und Formate für über 200 Führungskräfte begleitet.</p>
+          <p class="kw-profile__edu">MSc Business Information Management, Spezialisierung in Data Science, Rotterdam School of Management, Erasmus-Universität</p>
+          <figure class="kw-quote">
+            <blockquote lang="en"><p>„Daniel is one of the best consultants I have ever worked with during my career.“</p></blockquote>
+            <figcaption>Gaspard Metzger, Senior Managing Partner, Gartner</figcaption>
+          </figure>
+          <p class="kw-profile__link"><a class="link" href="https://www.linkedin.com/in/d-kraemer/" target="_blank" rel="noopener">LinkedIn-Profil</a></p>
+        </div>
+      </div>
+      <!-- Vorlage für zwei Profile (Bausteine .tabs, .tab, .panel der Startseite). Daniel zuerst, Wechsel nur per Klick oder Pfeiltaste.
+      <div class="tabs" role="tablist" aria-label="Profile">
+        <button class="tab" role="tab" id="tab-daniel" aria-controls="panel-daniel" aria-selected="true">Daniel Krämer</button>
+        <button class="tab" role="tab" id="tab-faisal" aria-controls="panel-faisal" aria-selected="false" tabindex="-1">Faisal</button>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-daniel" aria-labelledby="tab-daniel"> … Inhalt von .kw-profile oben … </div>
+      <div class="panel" role="tabpanel" id="panel-faisal" aria-labelledby="tab-faisal" hidden> … Porträt, Name, Rolle, Text, Ausbildung, LinkedIn … </div>
+      -->
+    </div>
+  </section>
+
+  <!-- 10 Verweis KI-Governance -->
+  <section class="section" aria-labelledby="h-gov">
+    <div class="container kw-gov">
+      <div class="stack">
+        <div class="gradbar" aria-hidden="true"></div>
+        <h2 class="h2" id="h-gov">Nutzen und Risiko in einer Bewertung</h2>
+      </div>
+      <div>
+        <p>Wir betrachten Wertschöpfung immer mit Blick auf das Risiko. Ziel ist der KI-Einsatz, der Ihrem Unternehmen am meisten nützt und dessen Risiko Sie tragen und steuern können. Wie Verzeichnis, Regeln und Freigabe dafür aufgebaut werden, zeigt die Seite KI-Governance.</p>
+        <a class="btn btn--outline" href="index.html">Mehr zu KI-Governance</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Schluss-Aufruf (Baustein .cta wie im Abschnitt #gespraech der Startseite) -->
+  <section class="section section--paper kw-final" aria-labelledby="h-final">
+    <div class="container">
+      <div class="cta">
+        <div class="cta__bar"></div>
+        <img class="cta__mark" src="assets/img/brightup-icon.png" alt="" aria-hidden="true" width="225" height="239">
+        <div class="cta__inner">
+          <div class="cta__copy">
+            <div class="eyebrow eyebrow--accent">Kostenloser KI-Reifegrad-Check</div>
+            <h2 id="h-final">Vereinbaren Sie Ihren <span class="kw-nb">KI-Reifegrad-Check</span></h2>
+            <p class="lead">Im Gespräch ordnen wir ein, wo Ihr Unternehmen beim Einsatz von KI steht. Sie erhalten unsere Einschätzung und zwei&nbsp;bis&nbsp;drei konkrete nächste Schritte, danach schriftlich auf einer Seite.</p>
+            <div class="cta__actions">
+              <a class="btn btn--primary" href="https://cal.com/daniel-kramer-brightup/ki-reifegrad-check" data-termin target="_blank" rel="noopener">KI-Reifegrad-Check vereinbaren</a>
+              <a class="link" href="mailto:contact@brightup.ai">oder direkt schreiben</a>
+            </div>
+            <p class="kw-note">30&nbsp;Minuten, kostenlos, unverbindlich</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__row">
+    <div class="footer__brand">
+      <img src="assets/img/brightup-wordmark-white.png" alt="Brightup" width="890" height="194">
+      <span>© <span data-year>2026</span> Alle Rechte vorbehalten.</span>
+    </div>
+    <div class="footer__links">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="https://www.linkedin.com/company/brightupai/" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<div class="kw-mobile-cta">
+  <a class="btn btn--primary" href="https://cal.com/daniel-kramer-brightup/ki-reifegrad-check" data-termin target="_blank" rel="noopener">KI-Reifegrad-Check vereinbaren</a>
+</div>
+
+<script src="assets/js/site.js" defer></script>
+<script>
+/* Eigenes Skript nur für die neuen Bausteine. Kopfleiste und Menü steuert assets/js/site.js. */
+(function () {
+  "use strict";
+  var d = document;
+  d.documentElement.classList.add("kw-js");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* Karte im Einstieg: die drei Häkchen setzen sich nacheinander */
+  var card = d.querySelector(".kw-card");
+  if (card) {
+    if (reduce.matches) card.classList.add("is-ready");
+    else window.addEventListener("load", function () { setTimeout(function () { card.classList.add("is-ready"); }, 350); });
+  }
+
+  /* Fester Button auf dem Handy: sichtbar nach dem Einstieg, ausgeblendet am Schluss-Aufruf */
+  var bar = d.querySelector(".kw-mobile-cta");
+  if (bar && "IntersectionObserver" in window) {
+    var state = { hero: true, end: 0 }, seen = [];
+    var update = function () { bar.classList.toggle("is-shown", !state.hero && state.end === 0); };
+    new IntersectionObserver(function (es) { state.hero = es[0].isIntersecting; update(); }).observe(d.querySelector(".hero"));
+    var endObs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var i = seen.indexOf(e.target);
+        if (e.isIntersecting && i < 0) seen.push(e.target);
+        if (!e.isIntersecting && i >= 0) seen.splice(i, 1);
+      });
+      state.end = seen.length; update();
+    });
+    endObs.observe(d.querySelector(".kw-final"));
+    endObs.observe(d.querySelector(".footer"));
+  }
+})();
+</script>
+<script>
+/* Baustein .phasen: macht aus der Leiste Reiter und zeigt immer genau eine Phase.
+   Ohne Bezug auf eine bestimmte Seite: richtet jedes Element mit [data-phasen] ein.
+   Wechsel per Klick auf die Leiste, Pfeile, Pfeiltasten (auch Pos1/Ende) und Wischen. Kein automatischer Wechsel. */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var instances = [];
+
+  function setup(root) {
+    var list = root.querySelector(".phasen__leiste");
+    var frame = root.querySelector(".phasen__rahmen");
+    var stage = root.querySelector(".phasen__buehne");
+    var tabs = Array.prototype.slice.call(root.querySelectorAll(".phasen__link"));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("href").slice(1)); });
+    if (!list || !stage || !tabs.length || panels.some(function (p) { return !p; })) return null;
+    var controls = root.querySelector(".phasen__steuerung");
+    var prev = controls && controls.querySelector(".phasen__pfeil--zurueck");
+    var next = controls && controls.querySelector(".phasen__pfeil--weiter");
+    var counter = controls && controls.querySelector(".phasen__zaehler");
+    var live = controls && controls.querySelector("[aria-live]");
+    var names = tabs.map(function (t) { var n = t.querySelector(".phasen__name"); return (n ? n.textContent : t.textContent).replace(/\s+/g, " ").trim(); });
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+
+    root.classList.add("phasen--reiter");
+    list.setAttribute("role", "tablist");
+    list.setAttribute("aria-label", root.getAttribute("data-phasen-label") || "Phasen");
+    Array.prototype.forEach.call(list.children, function (li) { li.setAttribute("role", "presentation"); });
+    tabs.forEach(function (t, i) {
+      if (!t.id) t.id = "reiter-" + panels[i].id;
+      t.setAttribute("role", "tab");
+      t.setAttribute("aria-controls", panels[i].id);
+      panels[i].setAttribute("role", "tabpanel");
+      panels[i].setAttribute("aria-labelledby", t.id);
+    });
+    if (controls) controls.hidden = false;
+
+    var current = -1;
+    function setArrow(btn, target, label) {
+      if (!btn) return;
+      var off = target < 0 || target >= panels.length;
+      btn.setAttribute("aria-disabled", String(off));
+      btn.setAttribute("aria-label", off ? label : label + " zu " + names[target]);
+    }
+    function show(i, opts) {
+      opts = opts || {};
+      if (i < 0 || i >= panels.length) return;
+      if (current >= 0 && i !== current) root.setAttribute("data-richtung", i > current ? "vor" : "zurueck");
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        t.classList.toggle("ist-davor", j < i);
+        panels[j].classList.toggle("is-offen", on);
+        panels[j].classList.toggle("ist-davor", j < i);
+        panels[j].inert = !on;
+      });
+      root.style.setProperty("--phasen-stand", panels.length > 1 ? String(i / (panels.length - 1)) : "0");
+      setArrow(prev, i - 1, "Zurück");
+      setArrow(next, i + 1, "Weiter");
+      if (counter) counter.textContent = pad(i + 1) + " / " + pad(panels.length);
+      if (opts.hash && i !== current) {
+        try { history.replaceState(null, "", "#" + panels[i].id); } catch (e) {}
+      }
+      if (opts.focus) tabs[i].focus({ preventScroll: true });
+      if (opts.announce && live) live.textContent = "Phase " + (i + 1) + " von " + panels.length + ": " + names[i].replace(/^Phase \d+:\s*/, "");
+      if (opts.bringIntoView && (frame || stage).getBoundingClientRect().top < 0) {
+        list.scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" });
+      }
+      current = i;
+    }
+    function indexOf(id) {
+      id = (id || "").toLowerCase();
+      for (var i = 0; i < panels.length; i++) if (panels[i].id.toLowerCase() === id) return i;
+      return -1;
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function (e) { e.preventDefault(); show(i, { hash: true }); });
+      t.addEventListener("keydown", function (e) {
+        var n = null;
+        if (e.key === "ArrowRight") n = Math.min(current + 1, tabs.length - 1);
+        else if (e.key === "ArrowLeft") n = Math.max(current - 1, 0);
+        else if (e.key === "Home") n = 0;
+        else if (e.key === "End") n = tabs.length - 1;
+        if (n !== null) { e.preventDefault(); show(n, { hash: true, focus: true }); }
+      });
+    });
+
+    /* Pfeile auf der Karte. Am Rand bleiben sie sichtbar, aber ohne Wirkung (aria-disabled), damit der Fokus nicht verloren geht. */
+    [[prev, -1], [next, 1]].forEach(function (pair) {
+      if (!pair[0]) return;
+      pair[0].addEventListener("click", function () {
+        if (pair[0].getAttribute("aria-disabled") === "true") return;
+        show(current + pair[1], { hash: true, announce: true, bringIntoView: true });
+      });
+    });
+
+    /* Wischen auf dem Handy */
+    var x0 = null, y0 = null;
+    stage.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) return;
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = y0 = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      show(current + (dx < 0 ? 1 : -1), { hash: true, announce: true, bringIntoView: true });
+    }, { passive: true });
+
+    return { show: show, indexOf: indexOf, panels: panels };
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-phasen]"), function (root) {
+    var inst = setup(root);
+    if (inst) instances.push(inst);
+  });
+  if (!instances.length) return;
+
+  /* Sprungmarke: Aufruf mit #analyse, #umsetzung oder #betrieb öffnet die Phase und holt den Abschnitt ins Bild */
+  function fromHash(scroll) {
+    var id = decodeURIComponent(location.hash.slice(1));
+    instances.forEach(function (inst) {
+      var i = inst.indexOf(id);
+      if (i < 0) return;
+      inst.show(i);
+      if (scroll) inst.panels[i].scrollIntoView({ block: "start" });
+    });
+  }
+  instances.forEach(function (inst) { inst.show(0); });
+  if (location.hash) {
+    fromHash(false);
+    window.addEventListener("load", function () { fromHash(true); });
+  }
+  window.addEventListener("hashchange", function () { fromHash(false); });
+
+  /* Links auf eine Phase von anderer Stelle der Seite, etwa aus den Kacheln */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || a.closest(".phasen__leiste")) return;
+    var id = a.getAttribute("href").slice(1);
+    instances.forEach(function (inst) {
+      var i = inst.indexOf(id);
+      if (i < 0) return;
+      inst.show(i);
+      if (inst.panels[i].id !== id) { e.preventDefault(); inst.show(i, { hash: true }); inst.panels[i].scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" }); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
