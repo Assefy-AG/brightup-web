@@ -144,7 +144,7 @@ p { margin: 0; }
 .cert-group { display: flex; flex-direction: column; gap: 10px; }
 .cert-group + .cert-group { margin-top: 6px; }
 .cert-tile { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 8px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--paper); font-family: var(--serif); font-size: 18px; letter-spacing: 0.02em; color: var(--ink); cursor: pointer; }
-.cert-tile[aria-selected="true"] { background: var(--white); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.cert-tile[aria-pressed="true"] { background: var(--white); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .cert-tile img { height: 36px; width: auto; }
 .cert-panel { padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; }
 .cert-panel__title { font-family: var(--serif); font-size: 22px; line-height: 1.25; }
@@ -162,6 +162,19 @@ p { margin: 0; }
 .cta__copy { display: flex; flex-direction: column; gap: 18px; max-width: 680px; }
 .cta h2 { font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -0.015em; line-height: 1.15; }
 .cta__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 24px; padding-top: 6px; }
+
+/* KI-Reifegrad-Check auf der Startseite, Verweis auf KI-Wertschöpfung (gleicher Kasten wie das Erstgespräch) */
+.check-teaser .cta__inner { align-items: flex-start; }
+.check-teaser__box { flex: 0 0 360px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px 20px; }
+.check-teaser__title { font-family: var(--serif); font-size: 19px; margin-bottom: 8px; }
+.check-teaser__list { list-style: none; margin: 0; padding: 0; }
+.check-teaser__list li { position: relative; padding: 11px 0 11px 34px; border-top: 1px solid var(--line-soft); font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+.check-teaser__list li::before { content: ""; position: absolute; left: 0; top: 11px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--accent-bright); background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5 L10 17.5 L19 7.5' fill='none' stroke='%232C6998' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat; }
+.check-teaser__foot { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--ink); }
+
+/* Sprunglink zum Inhalt, nur bei Tastaturfokus sichtbar */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 30; padding: 10px 16px; border-radius: var(--radius); background: var(--white); color: var(--ink); font-weight: 600; text-decoration: none; }
+.skip-link:focus { top: 12px; }
 
 /* Fusszeile */
 .footer { background: var(--dark); color: #C5D0DC; padding-top: 32px; padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
@@ -221,6 +234,14 @@ body:has(> main.legal) > main.legal { flex: 1 0 auto; }
   .section__head { flex-direction: column; align-items: flex-start; gap: 16px; }
   .cta__inner { flex-direction: column; align-items: flex-start; gap: 28px; padding: 40px 32px; }
   .cta__mark { right: -60px; top: auto; bottom: -40px; width: 260px; }
+  .check-teaser__box { flex-basis: auto; width: 100%; max-width: 560px; }
+  .nav { gap: 22px; }
+  .nav a { white-space: nowrap; }
+}
+
+/* Tablet: sechs Einträge passen nur ohne den Termin-Knopf in die Leiste; der Knopf steht gleich darunter im Einstieg */
+@media (min-width: 721px) and (max-width: 1024px) {
+  .nav .btn { display: none; }
 }
 
 /* Mobil */

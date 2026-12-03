@@ -45,8 +45,8 @@
     var text = root.querySelector("[data-cert-text]");
     tiles.forEach(function (tile) {
       tile.addEventListener("click", function () {
-        tiles.forEach(function (t) { t.setAttribute("aria-selected", "false"); });
-        tile.setAttribute("aria-selected", "true");
+        tiles.forEach(function (t) { t.setAttribute("aria-pressed", "false"); });
+        tile.setAttribute("aria-pressed", "true");
         name.textContent = tile.getAttribute("data-name");
         title.textContent = tile.getAttribute("data-title");
         text.textContent = tile.getAttribute("data-text");
