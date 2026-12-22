@@ -30,7 +30,7 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 *, *::before, *::after { box-sizing: inherit; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(84px + env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 img, video { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent); }
@@ -78,6 +78,12 @@ p { margin: 0; }
 .nav-toggle span::before { top: -6px; } .nav-toggle span::after { top: 6px; }
 .header--solid { position: sticky; top: env(safe-area-inset-top, 0px); background: var(--dark); }
 .header--solid .nav a { color: #C5D0DC; }
+/* Startseite: Das Skript setzt .header--fest. Die Kopfleiste bleibt dann beim Scrollen sichtbar, über dem Hero durchsichtig,
+   danach dunkel (.is-dunkel). Ohne Skript scrollt sie wie bisher weg. */
+.header--fest { position: fixed; transition: background-color .25s ease; }
+.header--fest.is-dunkel { background: var(--dark); }
+/* Aktiver Bereich: «Sicher» oder «Wirksam», solange das Kapitel im Bild ist */
+.nav a.is-aktiv { color: var(--white); text-decoration: underline; text-decoration-color: var(--accent-bright); text-decoration-thickness: 2px; text-underline-offset: 8px; }
 
 /* Hero */
 .hero { position: relative; background: var(--navy); color: var(--white); overflow: hidden; min-height: 640px; display: flex; align-items: center; }
@@ -94,11 +100,27 @@ p { margin: 0; }
 
 /* Logos */
 .logos { padding-top: 40px; padding-bottom: 40px; }
-.logos__row { margin-top: 24px; }
-.logos__set { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 28px 48px; }
-.logos__set--copy { display: none; }
+/* Endlosband von rechts nach links auf allen Breiten. Jedes Set enthält die vier Logos zweimal, damit es breiter ist als die Zeile */
+.logos__row { display: flex; overflow: hidden; margin-top: 24px; }
+.logos__set { display: flex; flex: 0 0 auto; align-items: center;
+              gap: 72px; padding-right: 72px;
+              animation: logos-marquee 40s linear infinite; }
+.logos__row:hover .logos__set,
+.logos__row.is-paused .logos__set { animation-play-state: paused; }
 .logos__set img { height: 34px; width: auto; }
 @keyframes logos-marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+/* Pause-Knopf, setzt .is-paused. Sichtbar nur bei Tastaturfokus (wie der Sprunglink), damit das Band für alle anderen ohne Symbol durchläuft.
+   Ohne Skript und bei reduzierter Bewegung gibt es ihn nicht */
+.logos__kopf { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logos__pause { flex: 0 0 auto; margin: -6px 0; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--ink-muted); cursor: pointer; }
+.logos__pause[hidden] { display: none; }
+.logos__pause:not(:focus-visible) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); border: 0; white-space: nowrap; }
+.logos__pause:hover { border-color: var(--accent); color: var(--accent); }
+.logos__pause:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+.logos__zeichen-pause { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.logos__zeichen-weiter { display: none; fill: currentColor; }
+.logos__pause.is-paused .logos__zeichen-pause { display: none; }
+.logos__pause.is-paused .logos__zeichen-weiter { display: inline; }
 
 /* Zwei Spalten */
 .two-col { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 56px 72px; align-items: start; }
@@ -124,6 +146,8 @@ p { margin: 0; }
 .tile__title { font-size: 20px; font-weight: 600; line-height: 1.3; }
 .tile__text { font-size: 15px; color: var(--ink-muted); flex-grow: 1; }
 .section__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 40px; }
+/* Das Angebot im Kapitel «Sicher»: eine Gruppe mit kleiner Zeile. Das Angebot «Wirksam» steht im Phasenabschnitt */
+.angebot-gruppe > .eyebrow { margin-bottom: 16px; }
 
 /* Vorgehen */
 .tabs { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
@@ -162,15 +186,222 @@ p { margin: 0; }
 .cta__copy { display: flex; flex-direction: column; gap: 18px; max-width: 680px; }
 .cta h2 { font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -0.015em; line-height: 1.15; }
 .cta__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 24px; padding-top: 6px; }
+/* Abschluss: zwei gleichwertige Wege mit je eigenem Kalender, spiegelt die Weiche. Ab 721 px auf einer Linie (Subgrid) */
+.abschluss__inner { padding: 56px 64px 44px; }
+.abschluss__wege { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 36px; }
+.abschluss__weg { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; padding-right: 48px; }
+.abschluss__weg + .abschluss__weg { padding-right: 0; padding-left: 48px; border-left: 1px solid var(--line); }
+.abschluss__weg h3 { font-size: clamp(22px, 2.2vw, 26px); line-height: 1.25; }
+.abschluss__weg p { font-size: clamp(16px, 1.3vw, 17px); color: var(--ink-muted); }
+.abschluss__weg .btn { margin-top: 8px; }
+.abschluss__fuss { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 721px) {
+    .abschluss__wege { grid-template-rows: repeat(3, auto); }
+    .abschluss__weg { display: grid; grid-row: span 3; grid-template-rows: subgrid; justify-items: start; }
+    .abschluss__weg .btn { align-self: end; }
+  }
+}
 
-/* KI-Reifegrad-Check auf der Startseite, Verweis auf KI-Wertschöpfung (gleicher Kasten wie das Erstgespräch) */
+/* KI-Reifegrad-Check direkt unter den Kundenlogos (gleicher Kasten wie das Erstgespräch) */
 .check-teaser .cta__inner { align-items: flex-start; }
-.check-teaser__box { flex: 0 0 360px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px 20px; }
+.check-teaser__box { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px 20px; }
 .check-teaser__title { font-family: var(--serif); font-size: 19px; margin-bottom: 8px; }
 .check-teaser__list { list-style: none; margin: 0; padding: 0; }
 .check-teaser__list li { position: relative; padding: 11px 0 11px 34px; border-top: 1px solid var(--line-soft); font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
 .check-teaser__list li::before { content: ""; position: absolute; left: 0; top: 11px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--accent-bright); background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5 L10 17.5 L19 7.5' fill='none' stroke='%232C6998' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat; }
 .check-teaser__foot { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--ink); }
+/* Im selben Kasten: «Passt, wenn», Hinweis auf das Gespräch und darunter die drei Schritte des Checks (.steps, wie im Vorgehen) */
+.check-teaser .cta__inner { padding-bottom: 8px; }
+.check-teaser__seite { flex: 0 0 360px; display: flex; flex-direction: column; gap: 12px; }
+.check-teaser .kw-fit, .check-teaser .kw-person { margin: 0; }
+.check-teaser__ablauf { padding: 0 64px 48px; }
+.check-teaser .steps { margin-top: 12px; }
+.kw-nb { white-space: nowrap; }
+.kw-label { margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-muted); }
+.kw-fit { margin: 24px 0; padding: 16px 18px; border-left: 3px solid var(--accent); background: var(--white); }
+.kw-fit p { margin: 0; font-size: 15px; line-height: 1.55; }
+.kw-fit strong { font-weight: 600; }
+.kw-person { margin: 0 0 24px; font-size: 15px; color: var(--ink-muted); }
+
+/* Weiche «Unser Angebot in zwei Bereichen»: zwei gleichwertige weisse Karten auf dunklem Grund, Unterschied nur in Text und Piktogramm.
+   Ab 721 px liegen Kopf, Text, die drei Zeilen und der Button beider Karten auf einer Linie (Subgrid). */
+.weiche__karten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.weiche__karte { display: flex; flex-direction: column; min-width: 0; padding: 28px 32px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); transition: border-color .15s ease, box-shadow .15s ease; }
+.weiche__karte:hover, .weiche__karte:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.weiche__kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.weiche__titel { display: flex; flex-direction: column; gap: 14px; }
+.weiche__titel h3 { font-size: clamp(28px, 2.6vw, 34px); line-height: 1.1; }
+.weiche__picto { flex: 0 0 auto; margin-top: 2px; }
+.weiche__text { margin-top: 20px; font-size: 16px; line-height: 1.6; color: var(--ink-muted); }
+.weiche__zeilen { margin: 24px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line-soft); }
+.weiche__zeile { position: relative; display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 12px 24px 12px 0; border-top: 1px solid var(--line-soft); font-size: 15px; line-height: 1.5; color: var(--ink-muted); text-decoration: none; }
+.weiche__zeile strong { font-size: 16px; font-weight: 600; color: var(--ink); }
+.weiche__zeile::after { content: ""; position: absolute; right: 4px; top: 50%; width: 7px; height: 7px; border-top: 2px solid var(--accent-bright); border-right: 2px solid var(--accent-bright); transform: translateY(-50%) rotate(45deg); }
+.weiche__zeile:hover { color: var(--ink-muted); }
+.weiche__zeile:hover strong { color: var(--accent); }
+.weiche__zeile:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; border-radius: 2px; }
+.weiche__btn { align-self: flex-start; margin-top: 24px; }
+.weiche__fuss { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px clamp(28px, 5vw, 72px); margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.14); }
+.weiche__fuss h3 { font-size: clamp(22px, 2.2vw, 26px); color: var(--white); }
+.weiche__fuss p { font-size: clamp(16px, 1.3vw, 17px); color: #C5D0DC; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 721px) {
+    .weiche__karten { grid-template-rows: repeat(6, auto); row-gap: 0; }
+    .weiche__karte { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+    .weiche__zeilen { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+    .weiche__btn { justify-self: start; align-self: end; }
+  }
+}
+
+/* KI-Wertschöpfung: Was hält KI in Ihrem Unternehmen auf? Vier Kacheln, ab 1025 px in einer Reihe, jede ganz anklickbar */
+.kw-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.kw-tiles .tile { padding: 24px; }
+.tile.kw-tile { position: relative; display: flex; flex-direction: column; gap: 12px; }
+.kw-tile h3 { margin: 0; }
+.kw-tile p { margin: 0; color: var(--ink-muted); }
+.kw-tile .link { margin-top: auto; padding-top: 6px; align-self: flex-start; }
+.kw-tile .link::after { content: ""; position: absolute; inset: 0; }
+.kw-tile:hover { border-color: var(--accent); }
+.kw-picto { width: 84px; height: 51px; color: var(--accent-bright); }
+.kw-picto .p-line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kw-picto .p-dash { stroke-dasharray: 2.5 4.5; }
+.kw-picto .p-dot { fill: var(--white); stroke: currentColor; stroke-width: 2; }
+.kw-picto .p-acc { fill: var(--accent); }
+.kw-picto .p-acc-line { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Dunkler Grund (Navy): Weiche und Bühne der Phasen */
+.section.kw-dunkel { background: var(--navy); color: #C5D0DC; border-bottom: none; }
+.kw-dunkel .h2 { color: var(--white); }
+.kw-dunkel .lead { color: #C5D0DC; }
+.kw-dunkel .eyebrow--accent { color: var(--accent-bright); }
+/* Aufklapper, früher «Einzelheiten» der Pfeilkette, heute «Mehr zur Person» im Team */
+.kette__details { padding-top: 14px; border-top: 1px solid var(--line-soft); }
+.kette__mehr { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); cursor: pointer; list-style: none; }
+.kette__mehr::-webkit-details-marker { display: none; }
+.kette__mehr::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s ease; }
+.kette__details[open] .kette__mehr::after { transform: translateY(2px) rotate(-135deg); }
+.kette__mehr:hover { color: var(--ink); }
+.kette__mehr:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 4px; border-radius: 2px; }
+.kette__inhalt { padding-top: 8px; }
+.kette__inhalt .kw-label { margin: 18px 0 6px; }
+.kette__inhalt > p:not(.kw-label) { font-size: 15px; line-height: 1.55; color: var(--ink-muted); }
+.kw-hinweise { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-muted); }
+.kw-hinweise p:first-child { color: var(--ink); font-weight: 600; }
+
+/* KI-Wertschöpfung: Das Angebot in drei Phasen. Oben die dunkle Bühne mit der Grafik, darunter je Phase eine Karte auf hellem Grund.
+   Mobil stehen die Phasen untereinander, jede mit ihrem Ausschnitt der Grafik. */
+.phasen-abschnitt { --rand: clamp(14px, 1.6vw, 20px); --spalt: calc(2 * var(--rand) + clamp(8px, 1.25vw, 16px)); --grund: #EFF3F7; --fuss: #DCEAF5; padding-top: 0; overflow-x: clip; }
+.phasen__intro, .phase__buehne { margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); background: var(--navy); color: #C5D0DC; }
+.phasen__intro { padding-top: var(--section); padding-bottom: 1px; margin-bottom: -1px; }
+.phasen { margin: 0; padding: 0; list-style: none; }
+.phase__buehne { padding-top: 36px; padding-bottom: 28px; overflow-x: clip; }
+.phase__name { font-size: 28px; color: var(--white); }
+.phase__dauer { margin-top: 2px; font-size: 15px; line-height: 1.45; }
+.phase__bild { display: block; width: 100%; height: auto; margin-top: 24px; overflow: visible; }
+.phase:target .phase__name { color: var(--cyan); }
+.phase__passt { padding: 26px 0; font-size: 15px; line-height: 1.6; color: var(--ink-muted); text-wrap: pretty; }
+.phase__passt strong { font-weight: 600; color: var(--ink); }
+
+/* Karte je Phase: drei Leistungen auf Weiss, der Nutzen als getönter Fuss. Alle Texte stehen auf der Achse der Phasentitel,
+   nur die Fläche ragt links und rechts um --rand darüber hinaus. Die Kante oben nimmt die Linienfarben der Grafik auf. */
+.phase:nth-child(1) { --kante: var(--accent); }
+.phase:nth-child(2) { --kante: var(--accent-bright); }
+.phase:nth-child(3) { --kante: var(--cyan); }
+.phase__leistungen { margin: 0; padding: 0; list-style: none; }
+.leistung, .phase__nutzen { margin-inline: calc(-1 * var(--rand)); padding-inline: var(--rand); }
+.leistung { min-width: 0; padding-bottom: 28px; background: var(--white); font-size: 15px; line-height: 1.55; color: var(--ink-muted); text-wrap: pretty; }
+.leistung:first-child { padding-top: 24px; border-top: 3px solid var(--kante); }
+.leistung h4 { margin: 0 0 4px; font-family: var(--serif); font-size: 18.5px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; color: var(--ink); text-wrap: balance; -webkit-hyphens: manual; hyphens: manual; }
+.phase__nutzen { padding-block: 18px 24px; border-radius: 0 0 var(--radius) var(--radius); background: var(--fuss); }
+.phase__nutzen .kw-label { margin-bottom: 5px; color: var(--accent); }
+.phase__nutzen p:last-child { font-size: 17px; font-weight: 500; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+.phase__zusatz { padding: 26px 0 32px; font-size: 15px; line-height: 1.55; color: var(--ink-muted); }
+.phase__zusatz h4 { margin: 0 0 2px; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.phase__zusatz-titel { display: none; }
+.phasen__hinweise { display: grid; gap: 8px; margin-top: 0; padding-top: 28px; border-top: 0; }
+.phasen__hinweise p:first-child { color: inherit; font-weight: 400; }
+.phasen__aufruf { display: grid; gap: 20px 40px; margin-top: 32px; }
+.phasen__aufruf > p { max-width: 46ch; font-size: 18px; font-weight: 500; line-height: 1.45; }
+.phasen__wege { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+
+/* Grafik: Weiss = priorisiert, Blau = in Umsetzung, Türkis = im Betrieb */
+.g-marke { fill: none; stroke: rgba(255,255,255,0.2); }
+.g-idee { fill: none; stroke: rgba(255,255,255,0.34); stroke-width: 1.6; }
+.g-wahl { fill: var(--accent-bright); }
+.g-wahl-linie { fill: none; stroke: var(--accent-bright); stroke-width: 1.6; }
+.g-spaeter { fill: none; stroke: rgba(255,255,255,0.4); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.1 8; }
+.g-umsetzung { fill: none; stroke: var(--accent-bright); stroke-width: 3; }
+.g-betrieb { fill: none; stroke: var(--cyan); stroke-width: 3; }
+.g-fall { fill: var(--white); }
+.g-fall-offen { fill: var(--navy); stroke: var(--white); stroke-width: 2; }
+.g-freigabe { fill: var(--navy); stroke: var(--cyan); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.g-freigabe path { fill: none; }
+.g-start { fill: var(--cyan); }
+.g-text { font-family: var(--sans); font-size: 13px; fill: #C5D0DC; }
+
+/* Aufbau der Grafik, einmal beim ersten Erscheinen. .ist-bereit setzt das Skript, ohne Skript ist alles sofort sichtbar */
+.phasen.ist-bereit .phase__bild { clip-path: inset(-12px calc(100% + var(--gutter)) -12px -50vw); }
+.phasen.ist-bereit .is-visible .phase__bild { clip-path: inset(-12px -100vw -12px -50vw); transition: clip-path 1.4s cubic-bezier(.4, 0, .3, 1); }
+
+/* Ab 721 px: drei Phasen nebeneinander, alle Zeilen auf gleicher Höhe. Die erste Phase zeichnet die ganze Grafik */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 721px) {
+    .phasen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); column-gap: var(--spalt); isolation: isolate; }
+    .phasen::before, .phasen::after { content: ""; margin-inline: calc(50% - 50vw); }
+    .phasen::before { grid-area: 1 / 1 / 3 / -1; background: var(--navy); }
+    .phasen::after { grid-area: 3 / 1 / 9 / -1; background: var(--grund); }
+    .phase { position: relative; z-index: 1; display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; }
+    .phase:nth-child(1) { grid-column: 1; }
+    .phase:nth-child(2) { grid-column: 2; }
+    .phase:nth-child(3) { grid-column: 3; }
+    .phase__buehne { display: grid; grid-row: span 2; grid-template-rows: subgrid; margin-inline: 0; padding: 44px 0 36px; background: none; overflow: visible; }
+    .phase__bild { width: calc(100% + 2 * var(--spalt) / 3); }
+    .phase:not(:first-child) .phase__bild { display: none; }
+    .phase__leistungen { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+    .phase__zusatz-titel { display: block; padding-top: 24px; font-family: var(--serif); font-size: 20px; line-height: 1.3; color: var(--ink); }
+    .phase__zusatz .kw-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .phasen__hinweise { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--spalt); }
+    .phasen__hinweise p { margin-right: calc(-1 * var(--rand)); text-wrap: balance; }
+    .phasen.ist-bereit .is-visible .phase__bild { transition-duration: 2.6s; }
+  }
+  /* Die Beschriftung schrumpft mit der Grafik, deshalb hier grösser angelegt */
+  @media (min-width: 721px) and (max-width: 1100px) { .g-text { font-size: 15px; } }
+  @media (min-width: 721px) and (max-width: 900px) { .g-text { font-size: 17.5px; } }
+}
+@supports not (grid-template-rows: subgrid) { .phase__bild { max-width: 480px; overflow: hidden; } }
+@media (max-width: 1024px) { .phase__passt, .leistung, .phase__nutzen, .phase__zusatz { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 12 5 5; } }
+@media (min-width: 1025px) { .phasen__aufruf { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+/* Mobil: Die Flächen laufen über die ganze Breite, zwischen den Leistungen steht eine dünne Linie */
+@media (max-width: 720px) {
+  .phasen-abschnitt { --rand: var(--gutter); }
+  .phase { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); background: var(--grund); }
+  .leistung { padding-block: 20px 22px; }
+  .leistung + .leistung { background-image: linear-gradient(var(--line-soft), var(--line-soft)); background-size: calc(100% - 2 * var(--rand)) 1px; background-position: center top; background-repeat: no-repeat; }
+  .phase__nutzen { border-radius: 0; }
+  .phasen__wege .btn { width: 100%; }
+}
+
+/* Über Brightup und Team: zwei gleich aufgebaute Profile nebeneinander, Foto 2:3 höchstens 240 px breit.
+   Langtext, Ausbildung und Zitat im Aufklapper «Mehr zur Person». Ab 1200 px steht das Foto links vom Text */
+.team { margin-top: clamp(48px, 6vw, 72px); }
+.team__profile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(32px, 5vw, 72px); margin-top: 32px; }
+.person { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 28px; align-items: start; }
+.person__foto { display: block; width: 100%; max-width: 200px; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); }
+.person__text { display: flex; flex-direction: column; min-width: 0; }
+.person__text h3 { margin-top: 10px; font-size: 20px; font-weight: 600; line-height: 1.3; }
+.person__rolle { margin-top: 2px; font-size: 15px; color: var(--ink-muted); }
+.person__kurz { margin-top: 14px; font-size: 16px; color: var(--ink-muted); }
+.person .kette__details { margin-top: 16px; }
+.person__link { margin-top: 14px; }
+@media (min-width: 1200px) { .person { grid-template-columns: minmax(0, 180px) minmax(0, 1fr); } }
+.kw-quote { margin: 24px 0 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent); }
+.kw-quote blockquote { margin: 0; font-size: 18px; line-height: 1.45; color: var(--ink); }
+.kw-quote blockquote p { margin: 0; }
+.kw-quote figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-muted); }
+
+/* Sprungmarken innerhalb eines Abschnitts landen mit etwas Luft unter der Kopfleiste */
+#check-ablauf, #nutzen-und-risiko, #ki-inventar, #governance-officer, #ai-literacy, #wirksam-zusatz, #faisal-rashed, #daniel-kraemer { scroll-margin-top: 24px; }
 
 /* Sprunglink zum Inhalt, nur bei Tastaturfokus sichtbar */
 .skip-link { position: absolute; left: 12px; top: -60px; z-index: 30; padding: 10px 16px; border-radius: var(--radius); background: var(--white); color: var(--ink); font-weight: 600; text-decoration: none; }
@@ -234,14 +465,22 @@ body:has(> main.legal) > main.legal { flex: 1 0 auto; }
   .section__head { flex-direction: column; align-items: flex-start; gap: 16px; }
   .cta__inner { flex-direction: column; align-items: flex-start; gap: 28px; padding: 40px 32px; }
   .cta__mark { right: -60px; top: auto; bottom: -40px; width: 260px; }
-  .check-teaser__box { flex-basis: auto; width: 100%; max-width: 560px; }
+  .check-teaser__seite { flex-basis: auto; width: 100%; max-width: 560px; }
   .nav { gap: 22px; }
   .nav a { white-space: nowrap; }
+  .check-teaser__ablauf { padding: 0 32px 40px; }
+  .weiche__karte { padding: 28px 24px; }
+  .weiche__fuss { grid-template-columns: minmax(0, 1fr); }
+  .kw-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .abschluss__inner { padding: 40px 28px 36px; }
+  .abschluss__weg { padding-right: 20px; }
+  .abschluss__weg + .abschluss__weg { padding-left: 20px; }
+  .abschluss__weg .btn { width: 100%; padding: 0 12px; }
 }
-
-/* Tablet: sechs Einträge passen nur ohne den Termin-Knopf in die Leiste; der Knopf steht gleich darunter im Einstieg */
+/* Tablet: die drei Schritte des Checks bleiben nebeneinander */
 @media (min-width: 721px) and (max-width: 1024px) {
-  .nav .btn { display: none; }
+  .check-teaser .steps__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .check-teaser .steps::before { display: block; }
 }
 
 /* Mobil */
@@ -257,7 +496,7 @@ body:has(> main.legal) > main.legal { flex: 1 0 auto; }
   .hero__actions .btn { width: 100%; }
   .hero__actions .link { width: 100%; text-align: center; }
   .logos__row { display: flex; overflow: hidden; margin-top: 20px; }
-  .logos__set { flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-start; gap: 44px; padding-right: 44px; animation: logos-marquee 22s linear infinite; }
+  .logos__set { flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-start; gap: 44px; padding-right: 44px; animation: logos-marquee 28s linear infinite; }
   .logos__set--copy { display: flex; }
   .logos__set img { height: 26px; }
   .logos__row:hover .logos__set, .logos__row:active .logos__set { animation-play-state: paused; }
@@ -277,6 +516,19 @@ body:has(> main.legal) > main.legal { flex: 1 0 auto; }
   .cert-panel { padding: 20px; }
   .cta__inner { padding: 28px 22px; }
   .cta__actions .btn { width: 100%; }
+  .check-teaser__ablauf { padding: 0 22px 28px; }
+  .weiche__karten { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .weiche__karte { padding: 24px 22px; }
+  .kw-tiles { grid-template-columns: minmax(0, 1fr); }
+  .kw-tile p { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+  .kw-tiles .tile { padding: 22px; }
+  .team__profile { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .person__kurz, .kette__inhalt > p { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+  .abschluss__inner { padding: 28px 22px; }
+  .abschluss__wege { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .abschluss__weg, .abschluss__weg + .abschluss__weg { padding: 0; border-left: none; }
+  .abschluss__weg + .abschluss__weg { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .abschluss__weg .btn { width: 100%; }
   .footer__row { flex-direction: column; align-items: flex-start; }
 }
 
@@ -289,7 +541,15 @@ body:has(> main.legal) > main.legal { flex: 1 0 auto; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .erw__fill, .erw__check { transition: none; }
-  .logos__set { animation: none; }
+  .logos__set { animation: none; flex: 1 0 auto;
+                justify-content: space-between; padding-right: 0; }
+  .logos__set img:nth-child(n+5) { display: none; }
   .logos__set--copy { display: none; }
   .logos__row { overflow-x: auto; }
+  .logos__pause { display: none; }
+  .header--fest, .weiche__karte, .kette__mehr::after { transition: none; }
+}
+/* Mobil bei reduzierter Bewegung: die vier Logos in zwei Reihen, alle im Bild */
+@media (prefers-reduced-motion: reduce) and (max-width: 720px) {
+  .logos__set:not(.logos__set--copy) { display: grid; grid-template-columns: repeat(2, max-content); justify-content: space-between; align-items: center; gap: 20px 32px; flex: 1 1 auto; }
 }

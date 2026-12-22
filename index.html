@@ -26,9 +26,8 @@
     <a class="header__logo" href="index.html" aria-label="Brightup, Startseite"><img src="assets/img/brightup-wordmark-white.png" alt="Brightup" width="890" height="194"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü"><span></span></button>
     <nav class="nav" id="nav" aria-label="Hauptnavigation">
-      <a href="#angebot">Angebot</a>
-      <a href="#vorgehen">Vorgehen</a>
-      <a href="ki-wertschoepfung.html">KI-Wertschöpfung</a>
+      <a href="#sicher" data-bereich="sicher">Sicher</a>
+      <a href="#wirksam" data-bereich="wirksam">Wirksam</a>
       <a href="#cases">Cases</a>
       <a href="#ueber">Über uns</a>
       <a class="btn btn--ghost" href="https://cal.com/brightup/erstgespraech" data-termin target="_blank" rel="noopener">Kostenloses Erstgespräch</a>
@@ -39,7 +38,7 @@
 <main id="inhalt">
   <section class="hero">
     <div class="hero__media" aria-hidden="true">
-      <video autoplay muted loop playsinline preload="metadata" poster="/assets/img/hero-poster.jpg">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-poster.jpg">
         <source src="assets/video/hero.webm" type="video/webm">
         <source src="assets/video/hero.mp4" type="video/mp4">
       </video>
@@ -53,7 +52,7 @@
         <p class="hero__sub">Sicher heisst: Regeln, Verantwortung und Nachweise für Daten und KI, belastbar vor Aufsicht und Revision. Wirksam heisst: Anwendungen mit Nutzen kommen in den Betrieb und werden genutzt.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="https://cal.com/brightup/erstgespraech" data-termin target="_blank" rel="noopener">Kostenloses Erstgespräch</a>
-          <a class="link link--light" href="#vorgehen">Vorgehen ansehen</a>
+          <a class="link link--light" href="#angebot">Angebot ansehen</a>
         </div>
       </div>
     </div>
@@ -61,28 +60,143 @@
 
   <section class="section logos">
     <div class="container">
-      <div class="eyebrow">Kunden, die uns vertrauen</div>
-      <div class="logos__row">
+      <div class="logos__kopf">
+        <div class="eyebrow">Kunden, die uns vertrauen</div>
+        <button class="logos__pause" type="button" data-logos-pause aria-label="Laufband anhalten" hidden>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path class="logos__zeichen-pause" d="M5.5 3.5v9M10.5 3.5v9"/><path class="logos__zeichen-weiter" d="M5 3v10l8-5z"/></svg>
+        </button>
+      </div>
+      <div class="logos__row" data-logos>
         <div class="logos__set">
-        <img src="assets/img/migros-bank.svg" alt="Migros Bank" width="72" height="35">
-        <img src="assets/img/usz.svg" alt="Universitätsspital Zürich" width="161" height="30">
-        <img src="assets/img/mm1.svg" alt="mm1" width="81" height="29">
-        <img src="assets/img/boxcon.svg" alt="Boxcon" width="141" height="29">
+          <img src="assets/img/migros-bank.svg" alt="Migros Bank" width="72" height="35">
+          <img src="assets/img/usz.svg" alt="Universitätsspital Zürich" width="161" height="30">
+          <img src="assets/img/mm1.svg" alt="mm1" width="81" height="29">
+          <img src="assets/img/boxcon.svg" alt="Boxcon" width="141" height="29">
+          <img src="assets/img/migros-bank.svg" alt="" width="72" height="35">
+          <img src="assets/img/usz.svg" alt="" width="161" height="30">
+          <img src="assets/img/mm1.svg" alt="" width="81" height="29">
+          <img src="assets/img/boxcon.svg" alt="" width="141" height="29">
         </div>
         <div class="logos__set logos__set--copy" aria-hidden="true">
-        <img src="assets/img/migros-bank.svg" alt="" width="72" height="35">
-        <img src="assets/img/usz.svg" alt="" width="161" height="30">
-        <img src="assets/img/mm1.svg" alt="" width="81" height="29">
-        <img src="assets/img/boxcon.svg" alt="" width="141" height="29">
+          <img src="assets/img/migros-bank.svg" alt="" width="72" height="35">
+          <img src="assets/img/usz.svg" alt="" width="161" height="30">
+          <img src="assets/img/mm1.svg" alt="" width="81" height="29">
+          <img src="assets/img/boxcon.svg" alt="" width="141" height="29">
+          <img src="assets/img/migros-bank.svg" alt="" width="72" height="35">
+          <img src="assets/img/usz.svg" alt="" width="161" height="30">
+          <img src="assets/img/mm1.svg" alt="" width="81" height="29">
+          <img src="assets/img/boxcon.svg" alt="" width="141" height="29">
         </div>
       </div>
     </div>
   </section>
 
+  <section class="section" id="reifegrad-check" aria-labelledby="h-check">
+    <div class="container">
+      <div class="cta check-teaser">
+        <div class="cta__bar"></div>
+        <div class="cta__inner">
+          <div class="cta__copy">
+            <div class="eyebrow eyebrow--accent">Einstieg: kostenlos, 30&nbsp;Minuten</div>
+            <h2 id="h-check">Wo steht Ihr Unternehmen beim Einsatz von KI?</h2>
+            <p class="lead">Im kostenlosen <span class="kw-nb">KI-Reifegrad-Check</span> gehen wir mit Ihnen vier Felder durch, jedes nach Nutzen und Risiko. Ob es danach weitergeht, entscheiden Sie.</p>
+            <p class="kw-person">Das Gespräch führt <a href="#daniel-kraemer">Daniel Krämer</a>, zuvor Berater bei Gartner Consulting.</p>
+            <div class="cta__actions">
+              <a class="btn btn--primary" href="https://cal.com/daniel-kramer-brightup/ki-reifegrad-check" data-termin target="_blank" rel="noopener">KI-Reifegrad-Check vereinbaren</a>
+            </div>
+          </div>
+          <div class="check-teaser__seite">
+            <div class="check-teaser__box">
+              <div class="check-teaser__title">Das bekommen Sie</div>
+              <ul class="check-teaser__list">
+                <li>eine erste Einschätzung zur KI-Reife Ihres Unternehmens</li>
+                <li>zwei bis drei konkrete Handlungsempfehlungen</li>
+                <li>eine schriftliche Zusammenfassung unserer Erkenntnisse</li>
+              </ul>
+            </div>
+            <div class="kw-fit">
+              <p><strong>Passt, wenn</strong> Sie KI in einer Bank oder Versicherung verantworten und wissen wollen, was Ihre KI-Reife voranbringt.</p>
+            </div>
+          </div>
+        </div>
+        <div class="check-teaser__ablauf" id="check-ablauf">
+          <h3 class="visually-hidden">So läuft der KI-Reifegrad-Check ab</h3>
+          <div class="steps" style="--cols: 3;"><div class="steps__grid">
+            <div class="step"><div class="step__num">01</div><div class="step__title">Termin wählen</div><p class="step__text">Eine Vorbereitung ist nicht nötig.</p></div>
+            <div class="step"><div class="step__num">02</div><div class="step__title">Gespräch</div><p class="step__text">Wie Ihr Unternehmen KI heute steuert, nutzt und in den Betrieb bringt.</p></div>
+            <div class="step"><div class="step__num">03</div><div class="step__title">Einschätzung</div><p class="step__text">Unsere Rückmeldung zu jedem besprochenen Punkt, auch schriftlich.</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section kw-dunkel weiche" id="angebot" aria-labelledby="h-angebot">
+    <div class="container">
+      <div class="stack">
+        <div class="gradbar" aria-hidden="true"></div>
+        <h2 class="h2" id="h-angebot">Unser Angebot in zwei Bereichen</h2>
+        <p class="lead">Beide Bereiche greifen ineinander. Sie beginnen dort, wo der Bedarf am grössten ist.</p>
+      </div>
+      <div class="weiche__karten">
+        <article class="weiche__karte" aria-labelledby="h-weiche-sicher">
+          <div class="weiche__kopf">
+            <div class="weiche__titel">
+              <div class="gradbar" aria-hidden="true"></div>
+              <p class="eyebrow eyebrow--accent">KI-Governance</p>
+              <h3 id="h-weiche-sicher">Sicher</h3>
+            </div>
+            <svg class="kw-picto weiche__picto" viewBox="0 0 72 44" aria-hidden="true" focusable="false">
+              <circle class="p-line" cx="36" cy="22" r="17"/>
+              <circle class="p-dot" cx="53" cy="22" r="4"/><circle class="p-dot" cx="44.5" cy="7.28" r="4"/><circle class="p-dot" cx="27.5" cy="7.28" r="4"/>
+              <circle class="p-dot" cx="19" cy="22" r="4"/><circle class="p-dot" cx="27.5" cy="36.72" r="4"/><circle class="p-dot" cx="44.5" cy="36.72" r="4"/>
+              <circle class="p-acc" cx="36" cy="22" r="4.6"/>
+            </svg>
+          </div>
+          <p class="weiche__text">Regeln, Verantwortung und Nachweise für Daten und KI, belastbar vor Aufsicht und Revision.</p>
+          <ul class="weiche__zeilen">
+            <li><a class="weiche__zeile" href="#ki-inventar"><strong>Prüfen und einordnen</strong> <span>KI-Inventar, Drittanbieter, Expert Checks</span></a></li>
+            <li><a class="weiche__zeile" href="#governance-officer"><strong>Laufend führen</strong> <span>AI und Data Governance Officer als Dienst</span></a></li>
+            <li><a class="weiche__zeile" href="#ai-literacy"><strong>Schulen</strong> <span>AI Literacy, mit Teilnahmenachweisen</span></a></li>
+          </ul>
+          <a class="btn btn--outline weiche__btn" href="#sicher">Angebot «Sicher» ansehen</a>
+        </article>
+        <article class="weiche__karte" aria-labelledby="h-weiche-wirksam">
+          <div class="weiche__kopf">
+            <div class="weiche__titel">
+              <div class="gradbar" aria-hidden="true"></div>
+              <p class="eyebrow eyebrow--accent">KI-Wertschöpfung</p>
+              <h3 id="h-weiche-wirksam">Wirksam</h3>
+            </div>
+            <svg class="kw-picto weiche__picto" viewBox="0 0 72 44" aria-hidden="true" focusable="false">
+              <path class="p-line" d="M8 22 H64"/>
+              <circle class="p-dot" cx="8" cy="22" r="4"/><circle class="p-dot" cx="22" cy="22" r="4"/><circle class="p-dot" cx="36" cy="22" r="4"/>
+              <circle class="p-acc" cx="50" cy="22" r="4.6"/>
+              <path class="p-acc-line" d="M57.5 14.5 L65 22 L57.5 29.5"/>
+            </svg>
+          </div>
+          <p class="weiche__text">Strategie, Anwendungen und geschulte Teams für KI im Tagesgeschäft, belegt mit Kennzahlen.</p>
+          <ul class="weiche__zeilen">
+            <li><a class="weiche__zeile" href="#analyse"><strong>Analyse</strong> <span>KI-Nutzung, Einordnung im Markt, priorisierte Anwendungsfälle</span></a></li>
+            <li><a class="weiche__zeile" href="#umsetzung"><strong>Umsetzung</strong> <span>Wirkungsbereiche und Leitplanken, Skalierung von Piloten, Befähigung Ihrer Teams</span></a></li>
+            <li><a class="weiche__zeile" href="#betrieb"><strong>Betrieb</strong> <span>Expertise auf Abruf, KI-Accelerator, Sparring für KI-Verantwortliche</span></a></li>
+          </ul>
+          <a class="btn btn--outline weiche__btn" href="#wirksam">Angebot «Wirksam» ansehen</a>
+        </article>
+      </div>
+      <div class="weiche__fuss" id="nutzen-und-risiko">
+        <h3>Nutzen und Risiko in einer Bewertung</h3>
+        <p>Wir betrachten Wertschöpfung immer mit Blick auf das Risiko. Ziel ist der KI-Einsatz, der Ihrem Unternehmen am meisten nützt und dessen Risiko Sie tragen und steuern können.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="kapitel" id="sicher">
   <section class="section section--paper" id="anforderungen">
     <div class="container two-col">
       <div class="stack">
         <div class="gradbar"></div>
+        <div class="eyebrow eyebrow--accent">Sicher: KI-Governance</div>
         <h2 class="h2">Regulatorische Anforderungen, laufend erfüllt.</h2>
         <p class="lead">Die Anforderungen an den Einsatz von KI und Daten entwickeln sich laufend weiter: Rundschreiben und Aufsichtsmitteilungen der FINMA, die KI-Verordnung der EU bei Bezug zum EU-Markt, das revidierte Datenschutzgesetz. Die FINMA hat ihre Erwartungen an KI aus eigenen Aufsichtsprüfungen abgeleitet, auch vor Ort; die Prüfgesellschaften prüfen risikoorientiert, mit über die Jahre wechselnden Fokusthemen.</p>
         <p class="lead">Brightup deckt diese Anforderungen als externe Abteilung laufend ab: mit klaren Verantwortlichkeiten, dokumentierten Prozessen und Nachweisen, die einer Prüfung standhalten.</p>
@@ -108,76 +222,51 @@
     </div>
   </section>
 
-  <section class="section" id="angebot">
+  <section class="section">
     <div class="container">
       <div class="section__head">
         <div class="stack"><div class="gradbar"></div><h2 class="h2">Das Angebot</h2></div>
         <p class="lead" style="max-width: 520px;">Einzeln buchbar oder als laufender Dienst gebündelt. Sie steigen dort ein, wo Ihr Unternehmen heute steht.</p>
       </div>
-      <div class="grid-3">
-        <article class="tile">
-          <div class="eyebrow">Schulung</div>
-          <h3 class="tile__title">AI Literacy</h3>
-          <p class="tile__text">Briefing für Geschäftsleitung und Verwaltungsrat, Grundschulung der Mitarbeitenden, jährliche Auffrischung. Mit Lehrplan, Schulungsregister und Teilnahmenachweisen.</p>
-          <a class="btn btn--outline" href="#vorgehen">Mehr erfahren</a>
-        </article>
-        <article class="tile">
-          <div class="eyebrow">Einstieg</div>
-          <h3 class="tile__title">KI-Inventar und Risikoklassen</h3>
-          <p class="tile__text">Vier bis sechs Wochen: Inventar aller Anwendungen inklusive Drittanbieter, Risikoklassen, Lückenanalyse gegen die Erwartungen der Aufsicht, Rollen und formelle Benennung.</p>
-          <a class="btn btn--outline" href="#vorgehen">Mehr erfahren</a>
-        </article>
-        <article class="tile">
-          <div class="eyebrow">Prüfung</div>
-          <h3 class="tile__title">Prüfung von KI-Drittanbietern</h3>
-          <p class="tile__text">Standardisierte Prüfung je Anbieter oder je KI-Funktion in einem bestehenden System: Datenfluss, Modellherkunft, Vertragsklauseln, Restrisiko, Freigabeempfehlung.</p>
-          <a class="btn btn--outline" href="#vorgehen">Mehr erfahren</a>
-        </article>
-        <article class="tile">
-          <div class="eyebrow">Laufender Dienst</div>
-          <h3 class="tile__title">AI Governance Officer als Dienst</h3>
-          <p class="tile__text">Eine benannte Ansprechperson, die Ihre KI-Governance führt oder Ihr Team darin verstärkt: Verzeichnis, Freigabe neuer Anwendungen, Prüfung von Drittanbietern, Quartalsbericht an Geschäftsleitung und Verwaltungsrat, Schulung, Begleitung von Revision und Aufsicht.</p>
-          <a class="btn btn--outline" href="#vorgehen">Mehr erfahren</a>
-        </article>
-        <article class="tile">
-          <div class="eyebrow">Laufender Dienst</div>
-          <h3 class="tile__title">Data Governance Officer als Dienst</h3>
-          <p class="tile__text">Eine benannte Ansprechperson für Ihre Daten: kritische Daten und ihre Verantwortlichen, Datenkatalog und Datenprodukte, Regeln zur Datenqualität, auf Wunsch mit externem Datenschutzberater nach DSG und DSGVO. Die Grundlage dafür, dass KI-Ergebnisse erklärbar bleiben.</p>
-          <a class="btn btn--outline" href="#vorgehen">Mehr erfahren</a>
-        </article>
-        <article class="tile">
-          <div class="eyebrow">Zweitmeinung</div>
-          <h3 class="tile__title">Expert Checks</h3>
-          <p class="tile__text">Wir prüfen, was Sie schon haben: Operating Model, Data &amp; AI Framework, KI-Weisung, Inventar. Zwei bis drei Wochen, schriftlicher Befund mit Lücken und Massnahmen, bevor die Revision kommt.</p>
-          <a class="btn btn--outline" href="#vorgehen">Mehr erfahren</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="ki-wertschoepfung">
-    <div class="container">
-      <div class="cta check-teaser">
-        <div class="cta__bar"></div>
-        <div class="cta__inner">
-          <div class="cta__copy">
-            <div class="eyebrow eyebrow--accent">KI-Wertschöpfung</div>
-            <h2>Wo lohnt sich KI für Ihr Unternehmen?</h2>
-            <p class="lead">Im kostenlosen KI-Reifegrad-Check erhalten Sie in 30 Minuten eine erste Einschätzung. Wir besprechen vier Felder: Strategie und Steuerung, Nutzung der Werkzeuge, Weg vom Piloten in den Betrieb, Verantwortung.</p>
-            <div class="cta__actions">
-              <a class="btn btn--primary" href="https://cal.com/daniel-kramer-brightup/ki-reifegrad-check" data-termin target="_blank" rel="noopener">KI-Reifegrad-Check vereinbaren</a>
-              <a class="link" href="ki-wertschoepfung.html">Mehr zu KI-Wertschöpfung</a>
-            </div>
-          </div>
-          <div class="check-teaser__box">
-            <div class="check-teaser__title">Das bekommen Sie</div>
-            <ul class="check-teaser__list">
-              <li>eine erste Einschätzung, wo Ihr Unternehmen beim Einsatz von KI steht</li>
-              <li>zwei bis drei konkrete nächste Schritte</li>
-              <li>die Zusammenfassung schriftlich auf einer Seite</li>
-            </ul>
-            <p class="check-teaser__foot">Kostenlos. 30 Minuten mit Daniel Krämer.</p>
-          </div>
+      <div class="angebot-gruppe">
+        <div class="eyebrow eyebrow--accent">Sicher: KI-Governance</div>
+        <div class="grid-3">
+          <article class="tile" id="ai-literacy">
+            <div class="eyebrow">Schulung</div>
+            <h3 class="tile__title">AI Literacy</h3>
+            <p class="tile__text">Briefing für Geschäftsleitung und Verwaltungsrat, Grundschulung der Mitarbeitenden, jährliche Auffrischung. Mit Lehrplan, Schulungsregister und Teilnahmenachweisen.</p>
+            <a class="btn btn--outline" href="#vorgehen">Mehr erfahren</a>
+          </article>
+          <article class="tile" id="ki-inventar">
+            <div class="eyebrow">Einstieg</div>
+            <h3 class="tile__title">KI-Inventar und Risikoklassen</h3>
+            <p class="tile__text">Vier bis sechs Wochen: Inventar aller Anwendungen inklusive Drittanbieter, Risikoklassen, Lückenanalyse gegen die Erwartungen der Aufsicht, Rollen und formelle Benennung.</p>
+            <a class="btn btn--outline" href="#vorgehen">Mehr erfahren</a>
+          </article>
+          <article class="tile">
+            <div class="eyebrow">Prüfung</div>
+            <h3 class="tile__title">Prüfung von KI-Drittanbietern</h3>
+            <p class="tile__text">Standardisierte Prüfung je Anbieter oder je KI-Funktion in einem bestehenden System: Datenfluss, Modellherkunft, Vertragsklauseln, Restrisiko, Freigabeempfehlung.</p>
+            <a class="btn btn--outline" href="#vorgehen">Mehr erfahren</a>
+          </article>
+          <article class="tile" id="governance-officer">
+            <div class="eyebrow">Laufender Dienst</div>
+            <h3 class="tile__title">AI Governance Officer als Dienst</h3>
+            <p class="tile__text">Eine benannte Ansprechperson, die Ihre KI-Governance führt oder Ihr Team darin verstärkt: Verzeichnis, Freigabe neuer Anwendungen, Prüfung von Drittanbietern, Quartalsbericht an Geschäftsleitung und Verwaltungsrat, Schulung, Begleitung von Revision und Aufsicht.</p>
+            <a class="btn btn--outline" href="#vorgehen">Mehr erfahren</a>
+          </article>
+          <article class="tile">
+            <div class="eyebrow">Laufender Dienst</div>
+            <h3 class="tile__title">Data Governance Officer als Dienst</h3>
+            <p class="tile__text">Eine benannte Ansprechperson für Ihre Daten: kritische Daten und ihre Verantwortlichen, Datenkatalog und Datenprodukte, Regeln zur Datenqualität, auf Wunsch mit externem Datenschutzberater nach DSG und DSGVO. Die Grundlage dafür, dass KI-Ergebnisse erklärbar bleiben.</p>
+            <a class="btn btn--outline" href="#vorgehen">Mehr erfahren</a>
+          </article>
+          <article class="tile">
+            <div class="eyebrow">Zweitmeinung</div>
+            <h3 class="tile__title">Expert Checks</h3>
+            <p class="tile__text">Wir prüfen, was Sie schon haben: Operating Model, Data &amp; AI Framework, KI-Weisung, Inventar. Zwei bis drei Wochen, schriftlicher Befund mit Lücken und Massnahmen, bevor die Revision kommt.</p>
+            <a class="btn btn--outline" href="#vorgehen">Mehr erfahren</a>
+          </article>
         </div>
       </div>
     </div>
@@ -187,6 +276,7 @@
     <div class="container" data-tabs>
       <div class="stack" style="margin-bottom: 32px;">
         <div class="gradbar"></div>
+        <div class="eyebrow eyebrow--accent">Sicher: KI-Governance</div>
         <h2 class="h2">Vorgehen</h2>
         <p class="lead">Jede Stufe hat einen eigenen Auslöser und ein eigenes Ergebnis. Sie steigen dort ein, wo Ihr Unternehmen steht, und bleiben so lange, wie es Sinn ergibt.</p>
       </div>
@@ -228,6 +318,7 @@
     <div class="container two-col" data-certs>
       <div class="stack">
         <div class="gradbar"></div>
+        <div class="eyebrow eyebrow--accent">Sicher: KI-Governance</div>
         <h2 class="h2" style="font-size: clamp(24px, 2.6vw, 30px);">Zertifizierungen und Regelwerke</h2>
         <p class="lead" style="font-size: 16px;">Was wir mitbringen und worin wir arbeiten. Wählen Sie eine Kachel für die Erläuterung.</p>
         <div class="cert-group"><div class="eyebrow">Zertifizierungen</div><div class="cert-tiles"><button class="cert-tile" type="button" aria-pressed="true" data-name="AIGP" data-title="Artificial Intelligence Governance Professional" data-text="Zertifizierung der IAPP für KI-Governance: Rechtsrahmen, Risikomanagement und Lebenszyklus von KI-Systemen, von der Beschaffung bis zur Ausserbetriebnahme. Persönliche Zertifizierung, alle zwei Jahre zu erneuern.">AIGP</button><button class="cert-tile" type="button" aria-pressed="false" data-name="IAPP" data-title="International Association of Privacy Professionals" data-text="Die weltweit grösste Fachorganisation für Datenschutz und KI-Governance. Trägerin der Zertifizierungen CIPP, CIPM und AIGP. Brightup ist Mitglied.">IAPP</button><button class="cert-tile" type="button" aria-pressed="false" data-name="COBIT 5" data-title="Control Objectives for Information and Related Technologies, ISACA" data-text="Rahmenwerk für Governance und Management der Unternehmens-IT: Ziele, Prozesse, Rollen, Kontrollen und Messgrössen. Wir nutzen es als Rückgrat unserer Betriebsmodelle. Zertifizierung: COBIT 5 Foundation.">COBIT 5</button></div></div>
@@ -237,6 +328,214 @@
         <div class="eyebrow eyebrow--accent" data-cert-name>AIGP</div>
         <div class="cert-panel__title" data-cert-title>Artificial Intelligence Governance Professional</div>
         <p class="cert-panel__text" data-cert-text>Zertifizierung der IAPP für KI-Governance: Rechtsrahmen, Risikomanagement und Lebenszyklus von KI-Systemen, von der Beschaffung bis zur Ausserbetriebnahme. Persönliche Zertifizierung, alle zwei Jahre zu erneuern.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="kapitel" id="wirksam">
+  <section class="section" id="situationen" aria-labelledby="h-lage">
+    <div class="container">
+      <div class="stack">
+        <div class="gradbar" aria-hidden="true"></div>
+        <div class="eyebrow eyebrow--accent">Wirksam: KI-Wertschöpfung</div>
+        <h2 class="h2" id="h-lage">Was hält KI in Ihrem Unternehmen auf?</h2>
+        <p class="lead">Diese vier Situationen sehen wir in Projekten immer wieder. Zu jeder gibt es eine passende Leistung.</p>
+      </div>
+      <div class="kw-tiles">
+        <article class="tile kw-tile">
+          <svg class="kw-picto" viewBox="0 0 72 44" aria-hidden="true" focusable="false">
+            <path class="p-line p-dash" d="M6 30 L19 12 L31 33 L44 15 L56 31 L66 10"/>
+            <circle class="p-acc" cx="6" cy="30" r="4.6"/>
+            <circle class="p-dot" cx="19" cy="12" r="4"/><circle class="p-dot" cx="31" cy="33" r="4"/>
+            <circle class="p-dot" cx="44" cy="15" r="4"/><circle class="p-dot" cx="56" cy="31" r="4"/>
+            <circle class="p-dot" cx="66" cy="10" r="4"/>
+          </svg>
+          <h3 class="tile__title">Es fehlt eine klare Linie für KI.</h3>
+          <p class="tile__text">Mehrere Bereiche starten eigene KI-Vorhaben, ohne dass jemand sie gemeinsam steuert. Offen bleibt, welche Vorhaben den grössten Nutzen bringen und welches Risiko dafür vertretbar ist.</p>
+          <a class="link" href="#analyse">Analyse: Priorisierte Anwendungsfälle</a>
+        </article>
+        <article class="tile kw-tile">
+          <svg class="kw-picto" viewBox="0 0 72 44" aria-hidden="true" focusable="false">
+            <circle class="p-acc" cx="7" cy="12" r="4.6"/>
+            <circle class="p-dot" cx="19" cy="12" r="4"/><circle class="p-dot" cx="31" cy="12" r="4"/><circle class="p-dot" cx="43" cy="12" r="4"/>
+            <circle class="p-dot" cx="55" cy="12" r="4"/><circle class="p-dot" cx="67" cy="12" r="4"/>
+            <circle class="p-dot" cx="7" cy="32" r="4"/><circle class="p-dot" cx="19" cy="32" r="4"/><circle class="p-dot" cx="31" cy="32" r="4"/>
+            <circle class="p-dot" cx="43" cy="32" r="4"/><circle class="p-dot" cx="55" cy="32" r="4"/><circle class="p-dot" cx="67" cy="32" r="4"/>
+          </svg>
+          <h3 class="tile__title">KI-Werkzeuge sind da, aber kaum jemand nutzt sie.</h3>
+          <p class="tile__text">Die Lizenzen sind bezahlt. Wer die Werkzeuge wofür nutzt und was das bringt, ist kaum bekannt.</p>
+          <a class="link" href="#umsetzung">Umsetzung: Befähigung Ihrer Teams</a>
+        </article>
+        <article class="tile kw-tile">
+          <svg class="kw-picto" viewBox="0 0 72 44" aria-hidden="true" focusable="false">
+            <path class="p-line" d="M24 8 A14 14 0 1 1 11.9 15"/>
+            <path class="p-acc-line" d="M14.3 18.7 L13.9 11.5 L7.4 14.7"/>
+            <circle class="p-acc" cx="24" cy="22" r="4"/>
+            <path class="p-line p-dash" d="M44 22 H58"/>
+            <path class="p-line" d="M65 13 V31"/>
+          </svg>
+          <h3 class="tile__title">Piloten bleiben Piloten.</h3>
+          <p class="tile__text">Einzelne Anwendungen funktionieren im Test. Für den Schritt in den Betrieb fehlen der Freigabeweg und geübte Teams.</p>
+          <a class="link" href="#umsetzung">Umsetzung: Skalierung von Piloten</a>
+        </article>
+        <article class="tile kw-tile">
+          <svg class="kw-picto" viewBox="0 0 72 44" aria-hidden="true" focusable="false">
+            <circle class="p-acc" cx="9" cy="23" r="6"/>
+            <path class="p-line p-dash" d="M20 23 H33"/>
+            <circle class="p-dot" cx="46" cy="12" r="4"/><circle class="p-dot" cx="59" cy="10" r="4"/>
+            <circle class="p-dot" cx="52" cy="25" r="4"/><circle class="p-dot" cx="65" cy="24" r="4"/>
+            <circle class="p-dot" cx="58" cy="37" r="4"/>
+          </svg>
+          <h3 class="tile__title">Die KI-Beauftragte ist auf sich allein gestellt.</h3>
+          <p class="tile__text">Eine Person soll KI im ganzen Unternehmen voranbringen, oft neben ihrer eigentlichen Aufgabe. Ihr fehlen ein fester Ansprechpartner und ein Plan, den die Geschäftsleitung mitträgt.</p>
+          <a class="link" href="#betrieb">Betrieb: Sparring für KI-Verantwortliche</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section phasen-abschnitt" id="so-arbeiten-wir" aria-labelledby="h-arbeit">
+    <div class="container">
+      <div class="phasen__intro kw-dunkel">
+        <div class="stack">
+          <div class="gradbar" aria-hidden="true"></div>
+          <div class="eyebrow eyebrow--accent">Wirksam: KI-Wertschöpfung</div>
+          <h2 class="h2" id="h-arbeit">Das Angebot in drei Phasen</h2>
+          <p class="lead">Jede Phase umfasst drei Leistungen. Massstab ist der messbare Nutzen im Tagesgeschäft.</p>
+        </div>
+      </div>
+
+      <ol class="phasen" data-phasen>
+        <li class="phase" id="analyse">
+          <div class="phase__buehne">
+            <div class="phase__kopf"><h3 class="phase__name">Analyse</h3><p class="phase__dauer">2 bis 3 Wochen</p></div>
+            <svg class="phase__bild" viewBox="0 0 360 194" aria-hidden="true" focusable="false">
+              <g id="phasen-grafik">
+                <path class="g-marke" d="M262 6V163M646 6V163M836 6V163M928 6V163M1020 6V163"/>
+                <g class="g-idee"><circle cx="17" cy="27" r="4"/><circle cx="54" cy="13" r="4"/><circle cx="70" cy="34" r="4"/><circle cx="105" cy="18" r="4"/><circle cx="161" cy="22" r="4"/><circle cx="19" cy="71" r="4"/><circle cx="56" cy="78" r="4"/><circle cx="93" cy="59" r="4"/><circle cx="121" cy="63" r="4"/><circle cx="148" cy="61" r="4"/><circle cx="160" cy="84" r="4"/><circle cx="12" cy="105" r="4"/><circle cx="60" cy="106" r="4"/><circle cx="117" cy="97" r="4"/><circle cx="170" cy="111" r="4"/><circle cx="7" cy="135" r="4"/><circle cx="92" cy="129" r="4"/><circle cx="118" cy="138" r="4"/><circle cx="33" cy="151" r="4"/><circle cx="60" cy="147" r="4"/><circle cx="93" cy="156" r="4"/><circle cx="153" cy="154" r="4"/></g>
+                <path class="g-wahl-linie" d="M142 33C189 33 207 24 254 24M54 46C138 46 170 54 254 54M90 84C159 84 185 114 254 114M40 122C130 122 164 84 254 84M152 126C195 126 211 144 254 144"/>
+                <g class="g-wahl"><circle cx="136" cy="33" r="5"/><circle cx="48" cy="46" r="5"/><circle cx="84" cy="84" r="5"/><circle cx="34" cy="122" r="5"/><circle cx="146" cy="126" r="5"/></g>
+                <path class="g-spaeter" d="M275 84H738M275 114H830M275 144H922"/>
+                <path class="g-umsetzung" d="M269 24H636M269 54H636M744 84H830M836 114H922M928 144H1014"/>
+                <path class="g-betrieb" d="M656 24H2600M656 54H2600M836 84H2600M928 114H2600M1020 144H2600"/>
+                <g class="g-fall"><circle cx="262" cy="24" r="7"/><circle cx="262" cy="54" r="7"/><circle cx="262" cy="84" r="7"/></g>
+                <g class="g-fall-offen"><circle cx="262" cy="114" r="6"/><circle cx="262" cy="144" r="6"/></g>
+                <g class="g-freigabe"><circle cx="646" cy="24" r="10"/><circle cx="646" cy="54" r="10"/><path d="M641.5 24.3l3.4 3.4 6-6.8M641.5 54.3l3.4 3.4 6-6.8"/></g>
+                <g class="g-start"><circle cx="836" cy="84" r="7"/><circle cx="928" cy="114" r="7"/><circle cx="1020" cy="144" r="7"/></g>
+                <text class="g-text" x="0" y="187">Ideen</text>
+                <g class="g-text" text-anchor="middle"><text x="262" y="187">Entscheid</text><text x="646" y="187">Freigabe</text><text x="836" y="187">1. Quartal</text><text x="928" y="187">2. Quartal</text><text x="1020" y="187">3. Quartal</text></g>
+              </g>
+            </svg>
+          </div>
+          <p class="phase__passt"><strong>Passt, wenn</strong> KI-Vorhaben laufen, aber zu wenig bringen und Sie wissen wollen, wo Sie im Vergleich zum Markt stehen.</p>
+          <ul class="phase__leistungen">
+            <li class="leistung"><h4>KI-Nutzung je Bereich</h4><p>Gezielte Interviews in zwei bis drei Fachbereichen zeigen, wo KI genutzt wird und was die Wertschöpfung heute bremst.</p></li>
+            <li class="leistung"><h4>Einordnung im Markt</h4><p>Ihr Stand im Vergleich zu anderen Banken und Versicherern, aus über 30 Transformationsprogrammen und Mandaten.</p></li>
+            <li class="leistung"><h4>Priorisierte Anwendungsfälle</h4><p>Mit einer gemeinsamen Methode wird aus Ideen und ersten Tests eine Rangliste nach Nutzen, Aufwand und Risiko.</p></li>
+          </ul>
+          <div class="phase__nutzen"><p class="kw-label">Ihr Nutzen</p><p>Sie setzen Zeit und Budget nur dort ein, wo sich KI lohnt und die Freigabe machbar ist.</p></div>
+          <p class="phase__zusatz-titel" aria-hidden="true">Zusätzlich möglich</p>
+        </li>
+        <li class="phase" id="umsetzung">
+          <div class="phase__buehne">
+            <div class="phase__kopf"><h3 class="phase__name">Umsetzung</h3><p class="phase__dauer">4 bis 6 Wochen</p></div>
+            <svg class="phase__bild" viewBox="360 0 360 194" aria-hidden="true" focusable="false"><use href="#phasen-grafik"/></svg>
+          </div>
+          <p class="phase__passt"><strong>Passt, wenn</strong> die Prioritäten feststehen und erste Anwendungsfälle von der Pilotierung in die Skalierung gehen sollen.</p>
+          <ul class="phase__leistungen">
+            <li class="leistung"><h4>Wirkungsbereiche und Leitplanken</h4><p>Mit Ihrer Geschäftsleitung gliedern wir die Vision in Wirkungsbereiche mit messbaren Zielen und klaren Leitplanken.</p></li>
+            <li class="leistung"><h4>Skalierung von Piloten</h4><p>Wir begleiten bestehende Piloten in die Skalierung, machen ihren Erfolg messbar und teilen unsere Erfahrung.</p></li>
+            <li class="leistung"><h4>Befähigung Ihrer Teams</h4><p>Wir erheben, wo Ihre Teams in der Nutzung stehen, und unterstützen gezielt, etwa mit massgeschneiderten Lernprogrammen.</p></li>
+          </ul>
+          <div class="phase__nutzen"><p class="kw-label">Ihr Nutzen</p><p>Ihre Teams nutzen die Anwendungen ab der Freigabe im Tagesgeschäft, und Sie belegen die Nutzung anhand messbarer KPIs.</p></div>
+          <div class="phase__zusatz" id="wirksam-zusatz"><p class="kw-label">Zusätzlich möglich</p><h4>Schulung nach Rolle</h4><p>Ihre Leute lernen KI an ihren eigenen Aufgaben. Das ist eine Massnahme zur <span class="kw-nb">KI-Kompetenz</span> nach Art. 4 der <span class="kw-nb">KI-Verordnung</span>.</p></div>
+        </li>
+        <li class="phase" id="betrieb">
+          <div class="phase__buehne">
+            <div class="phase__kopf"><h3 class="phase__name">Betrieb</h3><p class="phase__dauer">laufend, nach Bedarf</p></div>
+            <svg class="phase__bild" viewBox="720 0 360 194" aria-hidden="true" focusable="false"><use href="#phasen-grafik"/></svg>
+          </div>
+          <p class="phase__passt"><strong>Passt, wenn</strong> erste Anwendungsfälle erfolgreich umgesetzt sind und weitere strukturiert und beschleunigt folgen sollen.</p>
+          <ul class="phase__leistungen">
+            <li class="leistung"><h4>Expertise auf Abruf</h4><p>Unsere Fachleute stehen laufend bereit, punktuell statt als Projekt, für die nächsten Anwendungsfälle nach Priorität.</p></li>
+            <li class="leistung"><h4>KI-Accelerator</h4><p>Aus den ersten Anwendungsfällen wird ein fester Ablauf mit Vorlagen und Messung, der jeden weiteren beschleunigt.</p></li>
+            <li class="leistung"><h4>Sparring für <span class="kw-nb">KI-Verantwortliche</span></h4><p>Ein fester Ansprechpartner für Ihre <span class="kw-nb">KI-Verantwortlichen</span>: für Vorlagen an die Geschäftsleitung und schwierige Fälle.</p></li>
+          </ul>
+          <div class="phase__nutzen"><p class="kw-label">Ihr Nutzen</p><p>Sie gewinnen zusätzliche Kapazität für KI, ohne dafür ein eigenes Team aufzubauen.</p></div>
+          <div class="phase__zusatz"><p class="kw-label">Zusätzlich möglich</p><h4>Forward Deployed Engineers</h4><p>Zusätzliche KI-Entwickler arbeiten direkt in Ihren Teams mit und setzen neue Anwendungsfälle schneller um.</p></div>
+        </li>
+      </ol>
+
+      <div class="kw-hinweise phasen__hinweise">
+        <p>Wir verkaufen keine Software und nehmen keine Provisionen von Anbietern.</p>
+        <p>Wer mit Ihnen spricht, arbeitet auch im Projekt mit.</p>
+        <p>Muss etwas gebaut oder technisch angebunden werden, übernehmen das Partner.</p>
+      </div>
+      <div class="phasen__aufruf">
+        <p>Welche Phase zu Ihrem Unternehmen passt, klären wir im kostenlosen <span class="kw-nb">KI-Reifegrad-Check</span>.</p>
+        <div class="phasen__wege"><a class="btn btn--primary" data-termin href="https://cal.com/daniel-kramer-brightup/ki-reifegrad-check" target="_blank" rel="noopener">KI-Reifegrad-Check vereinbaren</a><a class="link" href="#angebot">Zurück zur Übersicht</a></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section class="section section--paper" id="ueber" aria-labelledby="h-ueber">
+    <div class="container">
+      <div class="two-col two-col--narrow">
+        <div class="stack"><div class="gradbar"></div><h2 class="h2" id="h-ueber">Über Brightup</h2></div>
+        <div class="prose">
+          <p>Brightup macht den KI-Einsatz von Banken und Versicherern sicher und wirksam.</p>
+          <p>Dahinter stehen Jahrzehnte Erfahrung in der Schweiz, bei Banken, Versicherern und Spitälern: Wir haben Data- und AI-Abteilungen aufgebaut, Betriebsmodelle mit Rollen, Gremien und Prozessen eingeführt, Plattformen und Datenprodukte aufgesetzt und Verzeichnisse für KI-Anwendungen und Metadaten erstellt. Als interimistische Verantwortliche, die der Revisionsstelle selbst Rede und Antwort standen.</p>
+        </div>
+      </div>
+      <div class="team">
+        <div class="stack">
+          <div class="gradbar" aria-hidden="true"></div>
+          <h2 class="h2" id="h-team">Mit wem Sie sprechen</h2>
+        </div>
+        <div class="team__profile">
+          <article class="person" id="faisal-rashed" aria-labelledby="h-person-faisal">
+            <img class="person__foto" src="assets/img/faisal-rashed.jpg" alt="Dr. Faisal Rashed" width="800" height="1200" loading="lazy" decoding="async">
+            <div class="person__text">
+              <p class="eyebrow eyebrow--accent">Sicher: KI-Governance</p>
+              <h3 id="h-person-faisal">Dr. Faisal Rashed</h3>
+              <p class="person__rolle">Geschäftsführer</p>
+              <p class="person__kurz">Dr. Faisal Rashed verantwortet seit über 12&nbsp;Jahren Daten- und KI-Governance dort, wo sie geprüft wird: bei Banken und Versicherern in der Schweiz und in Deutschland. Oft übernimmt er diese Verantwortung interimistisch, mit Rechenschaft gegenüber Geschäftsleitung, Verwaltungsrat und Revision.</p>
+              <details class="kette__details">
+                <summary class="link kette__mehr">Mehr zur Person</summary>
+                <div class="kette__inhalt">
+                  <p>Er hat Betriebsmodelle für Daten und KI aufgebaut, Rollen und Gremien eingeführt, Verzeichnisse für KI-Anwendungen und Metadaten erstellt und Datenprodukte samt Plattformen in den Betrieb gebracht. Sein Massstab ist Governance, die Vorhaben beschleunigt statt bremst und in der Prüfung trägt. Sein Zugang ist wissenschaftlich geprägt, heute lehrt er als Gastdozent zu Daten und KI. Er ist als AI Governance Professional (AIGP, IAPP) zertifiziert.</p>
+                  <p class="kw-label">Ausbildung</p>
+                  <p>Promotion in Wirtschaftsinformatik, Leuphana Universität Lüneburg; Visiting Research Fellow, University of Cambridge; MSc Wirtschaftsinformatik, Universität Hamburg</p>
+                </div>
+              </details>
+              <p class="person__link"><a class="link" href="https://www.linkedin.com/in/dr-faisal-rashed-06258399/" target="_blank" rel="noopener">LinkedIn-Profil</a></p>
+            </div>
+          </article>
+          <article class="person" id="daniel-kraemer" aria-labelledby="h-person-daniel">
+            <img class="person__foto" src="assets/img/daniel-kraemer.jpg" alt="Daniel Krämer" width="800" height="1200" loading="lazy" decoding="async">
+            <div class="person__text">
+              <p class="eyebrow eyebrow--accent">Wirksam: KI-Wertschöpfung</p>
+              <h3 id="h-person-daniel">Daniel Krämer</h3>
+              <p class="person__rolle">Market Lead Deutschland</p>
+              <p class="person__kurz">Daniel Krämer berät seit über sechs Jahren Banken und Versicherer zu KI-Strategie, Betriebsmodellen und zur Befähigung von Führungskräften. Bei Gartner Consulting hat er an über 20 Strategie- und Transformationsprojekten für multinationale Unternehmen und Institutionen mitgearbeitet.</p>
+              <details class="kette__details">
+                <summary class="link kette__mehr">Mehr zur Person</summary>
+                <div class="kette__inhalt">
+                  <p>Als unabhängiger Unternehmensberater arbeitet er auf konkrete Entscheidungen hin: KI-Vorhaben bewertet er nach strategischer Passung, Geschäftswert und Machbarkeit, auch in Portfolios mit mehr als hundert Vorhaben. Damit Entscheidungen im Alltag ankommen, verantwortet er in seinen jüngsten Mandaten Konzeption und Umsetzung der KI-Befähigung von über 300 Führungskräften und Mitarbeitenden in internationalen Banken (Niederlande, UK), mit Lernpfaden je Rolle.</p>
+                  <p class="kw-label">Ausbildung</p>
+                  <p>MSc Business Information Management, Spezialisierung in Data Science, Rotterdam School of Management, Erasmus-Universität</p>
+                  <figure class="kw-quote">
+                    <blockquote lang="en"><p>„Daniel is one of the best consultants I have ever worked with during my career.“</p></blockquote>
+                    <figcaption>Gaspard Metzger, Senior Managing Partner, Gartner</figcaption>
+                  </figure>
+                </div>
+              </details>
+              <p class="person__link"><a class="link" href="https://www.linkedin.com/in/d-kraemer/" target="_blank" rel="noopener">LinkedIn-Profil</a></p>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -295,31 +594,25 @@
     </div>
   </section>
 
-  <section class="section section--paper" id="ueber">
-    <div class="container two-col two-col--narrow">
-      <div class="stack"><div class="gradbar"></div><h2 class="h2">Über Brightup</h2></div>
-      <div class="prose">
-        <p>Brightup macht den KI-Einsatz von Banken und Versicherern sicher und wirksam.</p>
-        <p>Dahinter stehen Jahrzehnte Erfahrung in der Schweiz, bei Banken, Versicherern und Spitälern: Wir haben Data- und AI-Abteilungen aufgebaut, Betriebsmodelle mit Rollen, Gremien und Prozessen eingeführt, Plattformen und Datenprodukte aufgesetzt und Verzeichnisse für KI-Anwendungen und Metadaten erstellt. Als interimistische Verantwortliche, die der Revisionsstelle selbst Rede und Antwort standen.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="gespraech">
+  <section class="section" id="gespraech" aria-labelledby="h-gespraech">
     <div class="container">
-      <div class="cta">
+      <div class="cta abschluss">
         <div class="cta__bar"></div>
-        <img class="cta__mark" src="assets/img/brightup-icon.png" alt="" aria-hidden="true" width="225" height="239">
-        <div class="cta__inner">
-          <div class="cta__copy">
-            <div class="eyebrow eyebrow--accent">Kostenloses Erstgespräch</div>
-            <h2>Dreissig Minuten, und Sie wissen, wo Sie stehen.</h2>
-            <p class="lead">Wir gehen die Erwartungen von Aufsicht und Revision mit Ihnen durch, ordnen ein, was bei Ihnen bereits erfüllt ist, und nennen die Punkte, die offen sind. Sie erhalten unsere Einschätzung und die Zuordnungstabelle für Ihr Unternehmen.</p>
-            <div class="cta__actions">
+        <div class="abschluss__inner">
+          <h2 id="h-gespraech">Dreissig Minuten, und Sie wissen, wo Sie stehen.</h2>
+          <div class="abschluss__wege">
+            <div class="abschluss__weg">
+              <h3>Kostenloses Erstgespräch</h3>
+              <p>Wir gehen die Erwartungen von Aufsicht und Revision mit Ihnen durch, ordnen ein, was bei Ihnen bereits erfüllt ist, und nennen die Punkte, die offen sind. Sie erhalten unsere Einschätzung und die Zuordnungstabelle für Ihr Unternehmen.</p>
               <a class="btn btn--primary" href="https://cal.com/brightup/erstgespraech" data-termin target="_blank" rel="noopener">Termin wählen</a>
-              <a class="link" href="mailto:contact@brightup.ai">oder direkt schreiben</a>
+            </div>
+            <div class="abschluss__weg">
+              <h3>Kostenloser <span class="kw-nb">KI-Reifegrad-Check</span></h3>
+              <p>Wir gehen vier Felder mit Ihnen durch und ordnen die KI-Reife Ihres Unternehmens ein. Sie erhalten zwei bis drei konkrete Handlungsempfehlungen und eine schriftliche Zusammenfassung unserer Erkenntnisse.</p>
+              <a class="btn btn--primary" href="https://cal.com/daniel-kramer-brightup/ki-reifegrad-check" data-termin target="_blank" rel="noopener">KI-Reifegrad-Check vereinbaren</a>
             </div>
           </div>
+          <p class="abschluss__fuss"><a class="link" href="mailto:contact@brightup.ai">oder direkt schreiben</a></p>
         </div>
       </div>
     </div>

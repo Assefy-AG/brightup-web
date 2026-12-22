@@ -2,6 +2,59 @@
 (function () {
   "use strict";
 
+  var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Kopfleiste der Startseite: bleibt beim Scrollen sichtbar, über dem Hero durchsichtig, danach dunkel
+  var kopf = document.querySelector(".header:not(.header--solid)");
+  var hero = document.querySelector(".hero");
+  if (kopf && hero) {
+    kopf.classList.add("header--fest");
+    var geplant = false;
+    var faerbe = function () {
+      geplant = false;
+      kopf.classList.toggle("is-dunkel", hero.getBoundingClientRect().bottom <= kopf.offsetHeight);
+    };
+    var plane = function () { if (!geplant) { geplant = true; window.requestAnimationFrame(faerbe); } };
+    window.addEventListener("scroll", plane, { passive: true });
+    window.addEventListener("resize", plane);
+    faerbe();
+  }
+
+  // Aktiver Bereich im Menü: «Sicher» oder «Wirksam», solange das Kapitel durch die Mitte des Bildes läuft
+  var bereichsLinks = document.querySelectorAll(".nav a[data-bereich]");
+  if (bereichsLinks.length && "IntersectionObserver" in window) {
+    var markiere = function (id) {
+      bereichsLinks.forEach(function (a) {
+        var an = a.getAttribute("data-bereich") === id;
+        a.classList.toggle("is-aktiv", an);
+        if (an) { a.setAttribute("aria-current", "true"); } else { a.removeAttribute("aria-current"); }
+      });
+    };
+    var aktiv = null;
+    var bereiche = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (en) {
+        if (en.isIntersecting) { aktiv = en.target.id; } else if (aktiv === en.target.id) { aktiv = null; }
+      });
+      markiere(aktiv);
+    }, { rootMargin: "-45% 0px -54% 0px" });
+    bereichsLinks.forEach(function (a) {
+      var ziel = document.getElementById(a.getAttribute("data-bereich"));
+      if (ziel) { bereiche.observe(ziel); }
+    });
+  }
+
+  // Kundenlogos: Pause-Knopf für Tastatur und Touch. Bei reduzierter Bewegung steht das Band still, der Knopf bleibt verborgen
+  var band = document.querySelector("[data-logos]");
+  var pause = document.querySelector("[data-logos-pause]");
+  if (band && pause && !ruhig) {
+    pause.hidden = false;
+    pause.addEventListener("click", function () {
+      var angehalten = band.classList.toggle("is-paused");
+      pause.classList.toggle("is-paused", angehalten);
+      pause.setAttribute("aria-label", angehalten ? "Laufband fortsetzen" : "Laufband anhalten");
+    });
+  }
+
   // Mobile Navigation
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".nav");
@@ -87,6 +140,20 @@
         if (atEnd()) { track.scrollTo({ left: 0, behavior: "smooth" }); } else { track.scrollBy({ left: step(), behavior: "smooth" }); }
       }, 4500);
     }
+  }
+
+  // Das Angebot in drei Phasen: Die Grafik baut sich einmal von links nach rechts auf, sobald sie im Bild ist.
+  // Ohne Skript und bei reduzierter Bewegung steht sie sofort vollständig da.
+  var phasen = document.querySelector("[data-phasen]");
+  var wenigBewegung = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (phasen && !wenigBewegung && "IntersectionObserver" in window) {
+    var buehnen = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-visible"); buehnen.unobserve(en.target); }
+      });
+    }, { threshold: 0.4 });
+    phasen.classList.add("ist-bereit");
+    phasen.querySelectorAll(".phase__buehne").forEach(function (b) { buehnen.observe(b); });
   }
 
   // Jahr in der Fusszeile
